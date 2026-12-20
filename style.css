@@ -552,6 +552,20 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   overflow: hidden;
   padding: 12px 2px 16px;
   margin: -12px -2px -16px;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+}
+.catalog-clip.is-dragging {
+  cursor: grabbing;
+}
+.catalog-clip.is-dragging .catalog-item {
+  cursor: grabbing;
+}
+.catalog-clip .item-img {
+  -webkit-user-drag: none;
+  pointer-events: none;
 }
 .catalog-grid,
 .catalog-track {

@@ -380,6 +380,13 @@ document.addEventListener('DOMContentLoaded', () => {
     let cIndex = 0;
     let cTimer = null;
     let isHovered = false;
+    let isDragging = false;
+    let dragStartX = 0;
+    let dragStartOffset = 0;
+    let dragCurrentX = 0;
+    let dragDeltaX = 0;
+    let didDrag = false;
+    let activePointerId = null;
 
     function getCatalogVisibleCount() {
       if (window.innerWidth <= 540) return 1;
@@ -390,6 +397,21 @@ document.addEventListener('DOMContentLoaded', () => {
     function getCatalogGapPx() {
       const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
       return (window.innerWidth <= 768 ? 1.25 : 1.5) * rem;
+    }
+
+    function getCatalogStep() {
+      const gap = getCatalogGapPx();
+      const firstWidth = allCatalogItems[0] ? allCatalogItems[0].offsetWidth : 0;
+      return firstWidth + gap;
+    }
+
+    function normalizeOffset(offset) {
+      const loopWidth = origCount * getCatalogStep();
+      if (loopWidth <= 0) return offset;
+      let val = offset;
+      while (val > 0) val -= loopWidth;
+      while (val <= -loopWidth) val += loopWidth;
+      return val;
     }
 
     function updateCatalogWidths() {
@@ -404,15 +426,13 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function applyCatalogTransform(animated = true) {
-      const gap = getCatalogGapPx();
-      const firstWidth = allCatalogItems[0] ? allCatalogItems[0].offsetWidth : 0;
-      const step = firstWidth + gap;
+      const step = getCatalogStep();
       cTrack.style.transition = animated ? 'transform 0.65s cubic-bezier(0.4, 0, 0.2, 1)' : 'none';
       cTrack.style.transform = `translateX(${-(cIndex * step)}px)`;
     }
 
     function nextCatalogSlide() {
-      if (isHovered) return;
+      if (isHovered || isDragging) return;
       const modalEl = document.getElementById('prodModal');
       if (modalEl && modalEl.classList.contains('open')) return;
       cIndex += 1;
@@ -421,7 +441,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     cTrack.addEventListener('transitionend', () => {
       if (cIndex >= origCount) {
-        cIndex = 0;
+        cIndex = cIndex % origCount;
+        applyCatalogTransform(false);
+      } else if (cIndex < 0) {
+        cIndex = ((cIndex % origCount) + origCount) % origCount;
         applyCatalogTransform(false);
       }
     });
@@ -431,19 +454,80 @@ document.addEventListener('DOMContentLoaded', () => {
       cTimer = setInterval(nextCatalogSlide, 3500);
     }
 
+    // ── Drag / Swipe (Pointer Events: Mouse + Touch) ──
+    cClip.addEventListener('pointerdown', (e) => {
+      if (e.button !== undefined && e.button !== 0 && e.pointerType === 'mouse') return;
+      isDragging = true;
+      didDrag = false;
+      dragDeltaX = 0;
+      activePointerId = e.pointerId;
+      dragStartX = e.clientX;
+      // Normalize starting position so dragging works seamlessly both ways
+      const step = getCatalogStep();
+      dragStartOffset = normalizeOffset(-(cIndex * step));
+      cIndex = Math.round(-dragStartOffset / step) % origCount;
+      dragCurrentX = dragStartOffset;
+      cTrack.style.transition = 'none';
+      cTrack.style.transform = `translateX(${dragCurrentX}px)`;
+      cClip.classList.add('is-dragging');
+      if (cTimer) clearInterval(cTimer);
+    });
+
+    window.addEventListener('pointermove', (e) => {
+      if (!isDragging || e.pointerId !== activePointerId) return;
+      dragDeltaX = e.clientX - dragStartX;
+      if (Math.abs(dragDeltaX) > 6) didDrag = true;
+      dragCurrentX = normalizeOffset(dragStartOffset + dragDeltaX);
+      cTrack.style.transform = `translateX(${dragCurrentX}px)`;
+    });
+
+    function endCatalogDrag(e) {
+      if (!isDragging || (e && e.pointerId !== activePointerId)) return;
+      isDragging = false;
+      activePointerId = null;
+      cClip.classList.remove('is-dragging');
+
+      const step = getCatalogStep();
+      if (step > 0) {
+        const rawIndex = -dragCurrentX / step;
+        const threshold = step * 0.18;
+        let targetIndex;
+        if (Math.abs(dragDeltaX) > threshold) {
+          targetIndex = dragDeltaX < 0 ? Math.ceil(rawIndex) : Math.floor(rawIndex);
+        } else {
+          targetIndex = Math.round(rawIndex);
+        }
+        cIndex = Math.max(0, Math.min(origCount, targetIndex));
+        applyCatalogTransform(true);
+      }
+
+      if (didDrag) {
+        // Clear flag after click event tick so dragging never opens modal
+        setTimeout(() => { didDrag = false; }, 0);
+      }
+      startCatalogAutoSlide();
+    }
+
+    window.addEventListener('pointerup', endCatalogDrag);
+    window.addEventListener('pointercancel', endCatalogDrag);
+
     cClip.addEventListener('mouseenter', () => { isHovered = true; });
     cClip.addEventListener('mouseleave', () => { isHovered = false; });
+
+    // Prevent accidental click-to-open-modal when user dragged
+    cTrack.addEventListener('click', (e) => {
+      if (didDrag) {
+        e.preventDefault();
+        e.stopPropagation();
+        return;
+      }
+      const card = e.target.closest('.catalog-item[data-product]');
+      if (card) openProdModal(card.dataset.product);
+    });
 
     updateCatalogWidths();
     startCatalogAutoSlide();
     window.addEventListener('resize', updateCatalogWidths, { passive: true });
-  }
-
-  if (cTrack) {
-    cTrack.addEventListener('click', (e) => {
-      const card = e.target.closest('.catalog-item[data-product]');
-      if (card) openProdModal(card.dataset.product);
-    });
   }
 
   if (prodModalClose) prodModalClose.addEventListener('click', closeProdModal);
