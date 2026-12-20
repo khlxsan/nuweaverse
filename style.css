@@ -1632,7 +1632,13 @@ model-viewer {
 
   .nav-auth { order: -1; }
   .nav-login-btn span { display: none; }
-  .nav-login-btn { padding: 0.45rem 0.6rem; border-radius: 50%; }
+  .nav-login-btn {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    justify-content: center;
+    border-radius: 50%;
+  }
   .nav-user-name { display: none; }
   .nav-user-btn { padding: 0.35rem; border-radius: 50%; }
   .nav-user-dropdown { right: auto; left: 0; }
