@@ -1,6 +1,3 @@
-/* ═══════════════════════════════════════
-   NUSEAST — Global Styles
-═══════════════════════════════════════ */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
@@ -31,7 +28,6 @@
 
 html { scroll-behavior: smooth; }
 
-/* Offset untuk fixed navbar saat klik anchor */
 section[id] { scroll-margin-top: 80px; }
 
 body {
@@ -52,7 +48,6 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   margin-inline: auto;
 }
 
-/* ── Shared Section Styles ── */
 .section-header { text-align: center; margin-bottom: 3.5rem; }
 .section-title {
   font-family: var(--font-display);
@@ -75,9 +70,6 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   margin-bottom: 0.8rem;
 }
 
-/* ═══════════════════════════════════════
-   NAVBAR
-═══════════════════════════════════════ */
 .navbar {
   position: fixed;
   top: 0; left: 0; right: 0;
@@ -164,13 +156,12 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 .hamburger.active span:nth-child(2) { opacity: 0; }
 .hamburger.active span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
 
-/* ── Nav Auth (Login / User Dropdown) ── */
 .nav-auth {
   display: flex;
   align-items: center;
   flex-shrink: 0;
 }
-/* Tombol Masuk (belum login) */
+
 .nav-login-btn {
   display: inline-flex;
   align-items: center;
@@ -193,11 +184,10 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   color: var(--gold-light);
 }
 
-/* Wrapper user (sudah login) */
 .nav-user-wrap {
   position: relative;
 }
-/* Tombol user */
+
 .nav-user-btn {
   display: inline-flex;
   align-items: center;
@@ -216,7 +206,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   background: rgba(200,151,58,0.18);
   border-color: rgba(200,151,58,0.4);
 }
-/* Avatar circle (inisial huruf) */
+
 .nav-user-avatar {
   width: 26px; height: 26px;
   border-radius: 50%;
@@ -236,7 +226,6 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   white-space: nowrap;
 }
 
-/* Dropdown panel */
 .nav-user-dropdown {
   position: absolute;
   top: calc(100% + 10px);
@@ -259,7 +248,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   pointer-events: all;
   transform: translateY(0) scale(1);
 }
-/* Info user dalam dropdown */
+
 .nav-dd-info {
   padding: 0.875rem 1rem 0.75rem;
   display: flex;
@@ -286,7 +275,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   background: rgba(255,255,255,0.07);
   margin: 0;
 }
-/* Tombol logout dalam dropdown */
+
 .nav-dd-logout {
   display: flex;
   align-items: center;
@@ -307,10 +296,6 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   color: #e07070;
 }
 
-
-/* ═══════════════════════════════════════
-   HERO
-═══════════════════════════════════════ */
 .hero {
   position: relative;
   min-height: 100vh;
@@ -413,9 +398,6 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   background: rgba(200,151,58,0.4);
 }
 
-/* ═══════════════════════════════════════
-   ABOUT
-═══════════════════════════════════════ */
 .about {
   padding: 6rem 0;
   background: var(--off-white);
@@ -431,7 +413,6 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   justify-content: center;
 }
 
-/* ── About Card (logo kiri) ── */
 .about-card {
   position: relative;
   width: 340px;
@@ -451,7 +432,6 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   box-shadow: 0 20px 60px rgba(74,44,26,0.25);
 }
 
-/* Logo image */
 .about-logo-img {
   width: 82%;
   height: 82%;
@@ -465,7 +445,6 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   transform: scale(1.06) translateY(-4px);
 }
 
-/* Rotating decorative ring */
 .about-ring {
   position: absolute;
   inset: -8px;
@@ -479,7 +458,6 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   to   { transform: rotate(360deg); }
 }
 
-/* Shimmer overlay on hover */
 .about-shimmer {
   position: absolute;
   inset: 0;
@@ -499,7 +477,6 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   transform: translateX(100%);
 }
 
-/* Floating orbs */
 .orb {
   position: absolute;
   border-radius: 50%;
@@ -567,22 +544,29 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 }
 .btn-wa svg { flex-shrink: 0; }
 
-/* ═══════════════════════════════════════
-   CATALOG
-═══════════════════════════════════════ */
 .catalog {
   padding: 6rem 0;
   background: var(--cream);
 }
-.catalog-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
+.catalog-clip {
+  overflow: hidden;
+  padding: 12px 2px 16px;
+  margin: -12px -2px -16px;
+}
+.catalog-grid,
+.catalog-track {
+  display: flex;
+  flex-wrap: nowrap;
   gap: 1.5rem;
+  transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform;
 }
 .catalog-item {
   display: flex;
   flex-direction: column;
   cursor: pointer;
+  flex-shrink: 0;
+  width: calc((100% - 4.5rem) / 4);
 }
 .item-img-box {
   background: #60351c;
@@ -605,6 +589,22 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   pointer-events: none;
   z-index: 2;
 }
+.item-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 3;
+  background: rgba(26, 15, 7, 0.82);
+  color: var(--gold-light, #e6c67c);
+  border: 1px solid rgba(200, 151, 58, 0.5);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  backdrop-filter: blur(4px);
+}
 .catalog-item.active-item:hover .item-img-box {
   transform: translateY(-6px);
   box-shadow: var(--shadow-md);
@@ -622,6 +622,15 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   transform: scale(1.2) translateY(-20px);
   filter: brightness(1.3);
 }
+.item-img.item-img--photo {
+  object-position: center;
+  filter: none;
+  transform: scale(1);
+}
+.catalog-item.active-item:hover .item-img.item-img--photo {
+  transform: scale(1.06);
+  filter: brightness(1.04);
+}
 .item-info {
   text-align: left;
 }
@@ -637,9 +646,16 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   color: var(--text-mid);
   font-style: italic;
   font-weight: 300;
+  line-height: 1.45;
+  margin-bottom: 0.45rem;
+}
+.item-price {
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--brown-900);
 }
 
-/* Placeholders */
 .placeholder-box {
   background: var(--white);
   border: 1.5px dashed rgba(74, 44, 26, 0.2);
@@ -671,9 +687,6 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   opacity: 0.8;
 }
 
-/* ═══════════════════════════════════════
-   FILOSOFI MOTIF
-═══════════════════════════════════════ */
 .motif {
   padding: 5rem 0 4rem;
   background: var(--off-white);
@@ -682,14 +695,12 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   margin-bottom: 2rem;
 }
 
-/* Row: [arrow-left] [clip] [arrow-right] */
 .motif-row {
   display: flex;
   align-items: center;
   gap: 1rem;
 }
 
-/* Arrow button — always in DOM to keep layout stable */
 .motif-arr {
   flex-shrink: 0;
   width: 46px; height: 46px;
@@ -713,22 +724,19 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 }
 .motif-arr:active { transform: scale(0.94); }
 
-/* Hidden state — invisible but keeps layout space */
 .motif-hidden {
   opacity: 0;
   pointer-events: none;
 }
 
-/* Clip — overflow hidden but with padding room for card shadows */
 .motif-clip {
   flex: 1;
   overflow: hidden;
-  /* Shadow fix: padding lets shadow show, negative margin compensates visually */
+
   padding: 20px 2px 24px;
   margin: -20px -2px -24px;
 }
 
-/* Track — translates horizontally on page change */
 .motif-track {
   display: flex;
   gap: 1.2rem;
@@ -736,7 +744,6 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   will-change: transform;
 }
 
-/* Slides — width is set by JS based on clip width */
 .motif-slide {
   flex-shrink: 0;
   border-radius: 14px;
@@ -751,7 +758,6 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   box-shadow: 0 14px 40px rgba(74,44,26,0.20);
 }
 
-/* Image area */
 .motif-img-wrap {
   position: relative;
   height: 220px;
@@ -787,7 +793,6 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 }
 .motif-slide:hover .motif-hint { opacity: 1; }
 
-/* Caption */
 .motif-caption { padding: 0.9rem 1rem 1.1rem; }
 .motif-name {
   font-family: var(--font-display);
@@ -803,9 +808,6 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   font-weight: 300;
 }
 
-/* ═══════════════════════════════════════
-   MOTIF MODAL
-═══════════════════════════════════════ */
 .motif-modal {
   position: fixed;
   inset: 0;
@@ -922,9 +924,6 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 }
 .modal-content ul li { margin-bottom: 0.4rem; }
 
-/* ═══════════════════════════════════════
-   PROD MODAL (3D DETAIL)
-═══════════════════════════════════════ */
 .prod-modal {
   position: fixed;
   inset: 0;
@@ -972,13 +971,123 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   position: relative;
   z-index: 2;
 }
+.prod-gallery-wrap {
+  width: 48%;
+  position: relative;
+  z-index: 2;
+  background: #1a0f07;
+  border-radius: 12px 0 0 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+}
+.prod-gallery-main {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #140c06;
+}
+.prod-main-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: opacity 0.25s ease;
+}
+.prod-gallery-thumbs {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.65rem;
+  background: rgba(18, 10, 5, 0.96);
+  border-top: 1px solid rgba(200, 151, 58, 0.2);
+}
+.prod-thumb-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.35rem 0.55rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1.5px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  color: #e6dfd5;
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: left;
+}
+.prod-thumb-btn img {
+  width: 36px;
+  height: 36px;
+  border-radius: 5px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+.prod-thumb-btn:hover {
+  border-color: rgba(200, 151, 58, 0.6);
+  background: rgba(200, 151, 58, 0.12);
+}
+.prod-thumb-btn.active {
+  border-color: var(--gold);
+  background: rgba(200, 151, 58, 0.2);
+  color: #fff;
+}
+.prod-variants {
+  margin-bottom: 1.1rem;
+}
+.variant-label {
+  display: block;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-light);
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+.variant-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.variant-pill {
+  padding: 0.48rem 0.95rem;
+  border-radius: 999px;
+  border: 1.5px solid rgba(74, 44, 26, 0.25);
+  background: #fff;
+  color: var(--brown-800);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.variant-pill:hover {
+  border-color: var(--gold);
+}
+.variant-pill.active {
+  background: var(--brown-800);
+  border-color: var(--brown-800);
+  color: #fff;
+}
+.prod-tagline {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--gold);
+  margin-bottom: 0.55rem;
+  line-height: 1.4;
+}
 model-viewer {
   width: 100%;
   height: 100%;
   --poster-color: transparent;
 }
 
-/* 3D Loading Progress */
 .progress-bar {
   display: block;
   width: 60%;
@@ -1017,15 +1126,16 @@ model-viewer {
 .prod-info-box {
   width: 55%;
   background: #faf8f5;
-  padding: 3rem 3.5rem;
+  padding: 2.5rem 3rem 2.5rem 4rem;
   display: flex;
   flex-direction: column;
   justify-content: center;
   border-radius: 12px;
-  margin-left: -5%;
+  margin-left: -3%;
   z-index: 1;
   box-shadow: -15px 0 40px rgba(0,0,0,0.25);
   border: 1px solid rgba(200, 151, 58, 0.2);
+  overflow-y: auto;
 }
 .prod-info-inner {
   display: flex;
@@ -1142,7 +1252,6 @@ model-viewer {
   transform: translateX(4px);
 }
 
-/* Model Viewer Loading Bar */
 .progress-bar {
   display: block;
   width: 40%;
@@ -1188,9 +1297,7 @@ model-viewer {
   background: transparent;
   text-shadow: 0 2px 4px rgba(0,0,0,0.5);
 }
-/* ═══════════════════════════════════════
-   NADI KEBERLANJUTAN
-═══════════════════════════════════════ */
+
 .sustainability {
   padding: 6rem 0;
   background: var(--cream);
@@ -1220,7 +1327,6 @@ model-viewer {
   font-weight: 300;
 }
 
-/* 3-Column Grid */
 .sustain-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -1234,7 +1340,6 @@ model-viewer {
   background: transparent;
 }
 
-/* Button / Header area */
 .sustain-btn {
   width: 100%;
   background: transparent;
@@ -1276,7 +1381,6 @@ model-viewer {
   font-weight: 600;
 }
 
-/* Dropdown Content */
 .sustain-content {
   display: grid;
   grid-template-rows: 0fr;
@@ -1305,7 +1409,6 @@ model-viewer {
   font-weight: 600;
 }
 
-/* Open State */
 .sustain-item.open .sustain-content {
   grid-template-rows: 1fr;
 }
@@ -1315,9 +1418,6 @@ model-viewer {
   box-shadow: var(--shadow-md);
 }
 
-/* ═══════════════════════════════════════
-   LIVE IMPACT DATA
-═══════════════════════════════════════ */
 .impact {
   position: relative;
   padding: 6rem 0;
@@ -1419,9 +1519,6 @@ model-viewer {
 }
 .stat-fill.animated { transform: scaleX(1); }
 
-/* ═══════════════════════════════════════
-   FOOTER
-═══════════════════════════════════════ */
 .footer {
   background: var(--brown-900);
   padding: 3rem 0;
@@ -1486,9 +1583,6 @@ model-viewer {
   font-weight: 300;
 }
 
-/* ═══════════════════════════════════════
-   RESPONSIVE
-═══════════════════════════════════════ */
 @media (max-width: 1024px) {
   .motif-grid { grid-template-columns: repeat(2, 1fr); }
   .footer-grid { grid-template-columns: 1fr 1fr; }
@@ -1503,7 +1597,7 @@ model-viewer {
     left: 0;
     width: 100%;
     height: 100vh;
-    background: #1a0f07; /* Solid dark background */
+    background: #1a0f07;
     backdrop-filter: blur(10px);
     align-items: center;
     justify-content: center;
@@ -1511,17 +1605,17 @@ model-viewer {
     z-index: 9999;
   }
   .nav-links.open .nav-link { font-size: 1.3rem; }
-  .hamburger { 
-    display: flex; 
-    z-index: 10000; 
-    width: 44px; 
-    height: 44px; 
-    align-items: center; 
+  .hamburger {
+    display: flex;
+    z-index: 10000;
+    width: 44px;
+    height: 44px;
+    align-items: center;
     justify-content: center;
     background: rgba(255,255,255,0.05);
     border-radius: 8px;
   }
-  /* Auth button — hide text label, keep icon pill */
+
   .nav-auth { order: -1; }
   .nav-login-btn span { display: none; }
   .nav-login-btn { padding: 0.45rem 0.6rem; border-radius: 50%; }
@@ -1531,30 +1625,39 @@ model-viewer {
 
   .about-grid { grid-template-columns: 1fr; gap: 2.5rem; text-align: center; }
   .about-visual { display: flex; justify-content: center; width: 100%; }
-  .about-card { width: 280px; height: 280px; } /* Smaller on mobile */
+  .about-card { width: 280px; height: 280px; }
   .about-title { text-align: center; }
   .about-body { text-align: center; }
   .about-actions { display: flex; justify-content: center; }
-  .catalog-grid { grid-template-columns: repeat(2, 1fr); }
-  
+  .catalog-grid,
+  .catalog-track { gap: 1.25rem; }
+  .catalog-item { width: calc((100% - 1.25rem) / 2); }
+
   .item-img {
     width: 100%;
     height: 100%;
     transform: scale(1);
-    object-fit: contain; /* Changed to contain to ensure full visibility */
-    object-position: center; 
-    padding: 10px; /* Give it some breathing room */
+    object-fit: contain;
+    object-position: center;
+    padding: 10px;
+  }
+  .item-img.item-img--photo {
+    object-fit: cover;
+    padding: 0;
   }
   .item-img-box {
-    height: 280px; /* Slightly shorter on mobile to fit better */
+    height: 280px;
     background: #60351c;
   }
   .catalog-item.active-item:hover .item-img {
     transform: translateY(-5px);
   }
+  .catalog-item.active-item:hover .item-img.item-img--photo {
+    transform: scale(1.04);
+  }
 
-  .sustain-grid { 
-    grid-template-columns: 1fr; 
+  .sustain-grid {
+    grid-template-columns: 1fr;
     gap: 1.5rem;
   }
   .sustain-item {
@@ -1567,7 +1670,6 @@ model-viewer {
   .stat-divider { width: 80px; height: 1px; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
 
-  /* 3D Product Modal Responsive */
   .prod-panel {
     flex-direction: column;
     height: auto;
@@ -1575,7 +1677,8 @@ model-viewer {
     overflow-y: auto;
     width: 90vw;
   }
-  .prod-3d-wrap {
+  .prod-3d-wrap,
+  .prod-gallery-wrap {
     width: 100%;
     height: 320px;
     flex-shrink: 0;
@@ -1607,7 +1710,6 @@ model-viewer {
     margin-bottom: 1.5rem;
   }
 
-  /* Motif Modal Responsive */
   .modal-inner {
     grid-template-columns: 1fr;
   }
@@ -1626,7 +1728,7 @@ model-viewer {
   .modal-panel {
     border-radius: 16px;
   }
-  /* Text alignment - center for mobile */
+
   .section-title,
   .section-sub,
   .section-eyebrow,
@@ -1637,7 +1739,6 @@ model-viewer {
   .hero-content { padding: 1rem; }
   .hero-title { font-size: clamp(1.6rem, 7vw, 2.4rem); }
 
-  /* Product modal action area stack vertically on mobile */
   .prod-action-area {
     flex-direction: column;
     align-items: center;
@@ -1646,7 +1747,6 @@ model-viewer {
   .prod-price-box { align-items: center; }
   .btn-beli-elegant { width: 100%; justify-content: center; }
 
-  /* Footer center on mobile */
   .footer-flex {
     flex-direction: column;
     gap: 1.5rem;
@@ -1657,7 +1757,7 @@ model-viewer {
 }
 @media (max-width: 540px) {
   .motif-grid { grid-template-columns: 1fr 1fr; }
-  .catalog-grid { grid-template-columns: 1fr; }
+  .catalog-item { width: 100%; }
   .footer-grid { grid-template-columns: 1fr; }
   .footer-bottom { flex-direction: column; text-align: center; }
 }

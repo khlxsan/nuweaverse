@@ -9,7 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css">
   <link rel="icon" href="../assets/bunga1.png">
-  <!-- ✦ Auth Guard (Sync) ✦ -->
+
   <script>
     const session = JSON.parse(localStorage.getItem('nuweav_session') || 'null');
     if (!session) {
@@ -21,7 +21,6 @@
 </head>
 <body>
 
-  <!-- NAVBAR SIMPLE -->
   <nav class="checkout-nav">
     <div class="container">
       <a href="../" class="back-link">
@@ -34,11 +33,10 @@
 
   <main class="checkout-main">
     <div class="container checkout-grid">
-      
-      <!-- KIRI: Rincian Produk & Pembayaran -->
+
       <div class="checkout-left">
         <h1 class="page-title">Selesaikan Pesanan</h1>
-        
+
         <div class="card order-summary">
           <h2 class="card-title">Ringkasan Pesanan</h2>
           <div class="order-item">
@@ -59,7 +57,7 @@
         <div class="card payment-info">
           <h2 class="card-title">Instruksi Pembayaran</h2>
           <p class="payment-desc">Silakan lakukan transfer sebesar <strong>Rp1.050.000</strong> ke rekening berikut sebelum mengonfirmasi pesanan:</p>
-          
+
           <div class="bank-card">
             <div class="bank-logo">BPD DIY</div>
             <div class="bank-details">
@@ -74,12 +72,11 @@
         </div>
       </div>
 
-      <!-- KANAN: Form Pengisian Data -->
       <div class="checkout-right">
         <div class="card form-card">
           <h2 class="card-title">Informasi Pengiriman</h2>
           <form id="checkoutForm">
-            
+
             <div class="form-group">
               <label for="nama">Nama Lengkap *</label>
               <input type="text" id="nama" name="nama" required placeholder="Masukkan nama lengkap">
@@ -111,7 +108,6 @@
     </div>
   </main>
 
-  <!-- Modal Konfirmasi Pembelian -->
   <div class="modal-overlay" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
     <div class="modal-box">
       <div class="modal-icon">🛍️</div>
@@ -130,7 +126,6 @@
 
   <script src="script.js"></script>
 
-  <!-- Firebase SDK for Orders & Auth Guard -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.11.1/firebase-app.js";
     import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.11.1/firebase-auth.js";
@@ -150,7 +145,6 @@
     const auth = getAuth(app);
     const db = getFirestore(app);
 
-    // ── Auth Guard (Async) ──
     onAuthStateChanged(auth, (user) => {
       const session = JSON.parse(localStorage.getItem('nuweav_session') || 'null');
       if (!user && !session) {
@@ -160,53 +154,107 @@
       }
     });
 
-    // ── Isi nama user dari sesi & handle logout ──
     (function() {
       var raw = localStorage.getItem('nuweav_session');
       if (!raw) return;
       var user = JSON.parse(raw);
-      // Pre-fill nama di form
+
       var namaInput = document.getElementById('nama');
       if (namaInput && user.nama) namaInput.value = user.nama;
     })();
 
-    // ── Modal & Form Logic ──
     const checkoutForm = document.getElementById('checkoutForm');
     const confirmModal = document.getElementById('confirmModal');
     const btnModalCancel = document.getElementById('btnModalCancel');
     const btnModalConfirm = document.getElementById('btnModalConfirm');
     const modalSummary = document.getElementById('modalSummary');
 
-    // Simpan data WA URL sementara saat modal terbuka
     let pendingWaURL = '';
     let pendingOrderData = {};
 
-    let dynamicProductName = "Sasmita Nusantara";
-    let dynamicProductPrice = "Rp1.050.000";
+    const CHECKOUT_PRODUCTS = {
+      sasmita: {
+        nama: 'Sasmita Nusantara',
+        desc: 'Batik Tulis Sutra Alam (Pre-Order 14 Hari)',
+        harga: 1050000,
+        img: '../assets/bajurok.png'
+      },
+      'dualy-collar': {
+        nama: 'Dualy Collar',
+        desc: 'Kerah Lepas-Pasang Bolak-Balik (2 Model)',
+        harga: 85000,
+        img: '../assets/produk/dualy-collar-1.jpeg'
+      },
+      'lippie-loop': {
+        nama: 'Lip Keychain — Lippie Loop',
+        desc: 'Gantungan Kunci Lip Balm / Lip Gloss Upcycled Batik',
+        harga: 45000,
+        img: '../assets/produk/lippie-loop-1.jpeg'
+      },
+      'nara-sash': {
+        nama: 'Obi Belt — Nara Sash',
+        desc: 'Obi Belt Kain Nusantara',
+        harga: 135000,
+        img: '../assets/produk/nara-sash.jpeg'
+      },
+      'scrunchie-cloud': {
+        nama: 'Cloud Scrunchie',
+        desc: 'Desain Puff / Mengembang (Perca Kain Batik)',
+        harga: 25000,
+        img: '../assets/produk/scrunchie-cloud.jpeg'
+      },
+      'scrunchie-ruffle': {
+        nama: 'Ruffle Scrunchie',
+        desc: 'Desain Bergelombang / Bertekstur (Perca Kain Batik)',
+        harga: 30000,
+        img: '../assets/produk/scrunchie-ruffle.jpeg'
+      }
+    };
 
-    // ── Load Product Data ──
+    const urlParams = new URLSearchParams(window.location.search);
+    const requestedProductId = urlParams.get('product');
+    const productId = CHECKOUT_PRODUCTS[requestedProductId] ? requestedProductId : 'sasmita';
+    const baseProduct = CHECKOUT_PRODUCTS[productId];
+
+    function formatRupiah(val) {
+      const numericVal = parseInt(String(val).replace(/\D/g, ''), 10);
+      if (isNaN(numericVal)) return String(val || 'Rp0');
+      return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(numericVal);
+    }
+
+    let dynamicProductName = baseProduct.nama;
+    let dynamicProductPrice = formatRupiah(baseProduct.harga);
+
+    function applyCheckoutProductUI(nama, desc, harga, img) {
+      dynamicProductName = nama;
+      dynamicProductPrice = formatRupiah(harga);
+
+      const imgEl = document.querySelector('.order-item .item-img img');
+      if (imgEl && img) {
+        imgEl.src = img;
+        imgEl.alt = nama;
+      }
+      const nameEl = document.querySelector('.item-name');
+      if (nameEl) nameEl.textContent = nama;
+      const descEl = document.querySelector('.item-desc');
+      if (descEl && desc) descEl.textContent = desc;
+      const totalEl = document.querySelector('.total-price');
+      if (totalEl) totalEl.textContent = dynamicProductPrice;
+      const paymentDesc = document.querySelector('.payment-desc strong');
+      if (paymentDesc) paymentDesc.textContent = dynamicProductPrice;
+    }
+
+    applyCheckoutProductUI(baseProduct.nama, baseProduct.desc, baseProduct.harga, baseProduct.img);
+
     async function fetchProduct() {
       try {
-        const prodDoc = await getDoc(doc(db, 'products', 'sasmita'));
+        const prodDoc = await getDoc(doc(db, 'products', productId));
         if (prodDoc.exists()) {
           const data = prodDoc.data();
-          if (data.nama) {
-            dynamicProductName = data.nama;
-            document.querySelector('.item-name').textContent = data.nama;
-          }
-          if (data.harga) {
-            let formattedHarga = data.harga;
-            const numericVal = parseInt(data.harga.toString().replace(/\D/g, ''), 10);
-            if (!isNaN(numericVal)) {
-              formattedHarga = new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(numericVal);
-            }
-            
-            dynamicProductPrice = formattedHarga;
-            document.querySelector('.total-price').textContent = formattedHarga;
-            
-            const paymentDesc = document.querySelector('.payment-desc strong');
-            if (paymentDesc) paymentDesc.textContent = formattedHarga;
-          }
+          const finalName = data.nama || baseProduct.nama;
+          const finalHarga = (data.harga !== undefined && data.harga !== '') ? data.harga : baseProduct.harga;
+          const finalDesc = data.deskripsi || data.desc || baseProduct.desc;
+          applyCheckoutProductUI(finalName, finalDesc, finalHarga, baseProduct.img);
         }
       } catch (e) {
         console.error('Error fetching product:', e);
@@ -226,7 +274,6 @@
       const productPrice = dynamicProductPrice;
       const adminWA = "6281339499293";
 
-      // Susun pesan WhatsApp
       let message = `Halo Nuweav, saya ingin memesan produk berikut:%0A%0A`;
       message += `*Detail Pesanan:*%0A`;
       message += `- Produk: ${productName}%0A`;
@@ -242,7 +289,6 @@
       pendingWaURL = `https://wa.me/${adminWA}?text=${message}`;
       pendingOrderData = { nama, whatsapp, alamat, catatan, produk: productName, harga: productPrice };
 
-      // Tampilkan ringkasan di modal
       modalSummary.innerHTML = `
         <div class="summary-row"><span>Produk</span><strong>${productName}</strong></div>
         <div class="summary-row"><span>Harga</span><strong>${productPrice}</strong></div>
@@ -252,18 +298,15 @@
         ${catatan ? `<div class="summary-row"><span>Catatan</span><strong>${catatan}</strong></div>` : ''}
       `;
 
-      // Tampilkan modal
       confirmModal.classList.add('open');
       document.body.style.overflow = 'hidden';
     });
 
-    // Tombol batalkan
     btnModalCancel.addEventListener('click', () => {
       confirmModal.classList.remove('open');
       document.body.style.overflow = '';
     });
 
-    // Tombol konfirmasi — simpan ke Firestore lalu buka WA
     btnModalConfirm.addEventListener('click', async () => {
       btnModalConfirm.disabled = true;
       btnModalConfirm.textContent = 'Menyimpan...';
@@ -280,18 +323,15 @@
           tanggal: new Date().toISOString(),
           createdAt: new Date().toLocaleString('id-ID')
         });
-        console.log('✓ Pesanan berhasil disimpan ke Firestore.');
       } catch (err) {
         console.warn('Firestore Error (Pesanan tetap diteruskan ke WA):', err);
       }
 
-      // Tutup modal & buka WA
       confirmModal.classList.remove('open');
       document.body.style.overflow = '';
       window.open(pendingWaURL, '_blank');
     });
 
-    // Tutup modal dengan klik di luar
     confirmModal.addEventListener('click', (e) => {
       if (e.target === confirmModal) {
         confirmModal.classList.remove('open');

@@ -1,18 +1,17 @@
-import { 
-  signInWithEmailAndPassword, 
+import {
+  signInWithEmailAndPassword,
   createUserWithEmailAndPassword,
   onAuthStateChanged,
   signOut,
   GoogleAuthProvider,
   signInWithPopup
 } from "https://www.gstatic.com/firebasejs/10.11.1/firebase-auth.js";
-import { 
-  doc, 
-  setDoc, 
-  getDoc 
+import {
+  doc,
+  setDoc,
+  getDoc
 } from "https://www.gstatic.com/firebasejs/10.11.1/firebase-firestore.js";
 
-// ── Redirect Logic ──
 function redirectAfterLogin(isAdmin) {
   if (isAdmin) {
     window.location.replace('../admin/');
@@ -20,20 +19,21 @@ function redirectAfterLogin(isAdmin) {
   }
   const urlParams = new URLSearchParams(window.location.search);
   const redirectTarget = urlParams.get('redirect');
-  
+  const productParam = urlParams.get('product');
+
   if (redirectTarget === 'checkout') {
-    window.location.replace('../checkout/');
+    const query = productParam ? `?product=${encodeURIComponent(productParam)}` : '';
+    window.location.replace(`../checkout/${query}`);
   } else {
-    // Jika ada referrer dan masih di domain yang sama (bukan dari halaman login itu sendiri)
+
     if (document.referrer && document.referrer.indexOf(window.location.host) !== -1 && document.referrer.indexOf('login') === -1) {
       window.location.replace(document.referrer);
     } else {
-      window.location.replace('../'); // Default kembali ke beranda
+      window.location.replace('../');
     }
   }
 }
 
-// ── Auth helpers with Firebase ──
 const Auth = {
   async register(nama, email, password) {
     try {
@@ -41,7 +41,7 @@ const Auth = {
       const user = userCredential.user;
 
       try {
-        // Simpan data tambahan ke Firestore
+
         await setDoc(doc(window.fbDb, "users", user.uid), {
           nama: nama.trim(),
           email: email.toLowerCase().trim(),
@@ -50,7 +50,7 @@ const Auth = {
         });
       } catch (fsErr) {
         console.warn("Firestore Error (Abaikan jika Rules belum diatur):", fsErr);
-        // Tetap lanjut meskipun Firestore gagal (agar user bisa masuk)
+
       }
 
       this.setSession({ nama, email: user.email, role: 'user' });
@@ -97,24 +97,24 @@ const Auth = {
   async googleLogin() {
     try {
       const provider = new GoogleAuthProvider();
-      // Memaksa Google untuk selalu menampilkan pilihan akun setiap kali tombol diklik
+
       provider.setCustomParameters({
         prompt: 'select_account'
       });
-      
+
       const result = await signInWithPopup(window.fbAuth, provider);
       const user = result.user;
 
       let userData = { nama: user.displayName || user.email.split('@')[0], role: 'user' };
-      
+
       try {
         const userDocRef = doc(window.fbDb, "users", user.uid);
         const userDoc = await getDoc(userDocRef);
-        
+
         if (userDoc.exists()) {
           userData = userDoc.data();
         } else {
-          // Jika user baru via Google, simpan ke Firestore
+
           await setDoc(userDocRef, {
             nama: userData.nama,
             email: user.email,
@@ -144,13 +144,11 @@ const Auth = {
   }
 };
 
-// ── Sync Auth State ──
-// Jika user sudah login di Firebase tapi localStorage kosong, isi kembali.
 onAuthStateChanged(window.fbAuth, async (user) => {
   if (user) {
     const session = localStorage.getItem('nuweav_session');
     if (!session) {
-      // User login tapi session hilang (misal: refresh/tab baru)
+
       try {
         const userDoc = await getDoc(doc(window.fbDb, "users", user.uid));
         const userData = userDoc.exists() ? userDoc.data() : { nama: user.email.split('@')[0], role: 'user' };
@@ -159,16 +157,10 @@ onAuthStateChanged(window.fbAuth, async (user) => {
         Auth.setSession({ nama: user.email.split('@')[0], email: user.email, role: 'user' });
       }
     }
-    
-    // Redirect otomatis ditiadakan sesuai permintaan
-    // const currentSession = JSON.parse(localStorage.getItem('nuweav_session'));
-    // if (currentSession && window.location.pathname.includes('login')) {
-    //   redirectAfterLogin(currentSession.role === 'admin');
-    // }
+
   }
 });
 
-// ── DOM refs ──
 const tabMasuk     = document.getElementById('tabMasuk');
 const tabDaftar    = document.getElementById('tabDaftar');
 const tabIndicator = document.getElementById('tabIndicator');
@@ -180,7 +172,6 @@ const authTitle    = document.getElementById('authCardTitle');
 const switchToDaftar = document.getElementById('switchToDaftar');
 const switchToMasuk  = document.getElementById('switchToMasuk');
 
-// ── Tab switching ──
 function activateTab(tab) {
   const isMasuk = tab === 'masuk';
 
@@ -203,7 +194,6 @@ tabDaftar.addEventListener('click', () => activateTab('daftar'));
 switchToDaftar?.addEventListener('click', () => activateTab('daftar'));
 switchToMasuk?.addEventListener('click',  () => activateTab('masuk'));
 
-// ── Alert helpers ──
 function showAlert(message, type = 'error') {
   authAlert.textContent = message;
   authAlert.className = 'auth-alert ' + type;
@@ -213,7 +203,6 @@ function clearAlert() {
   authAlert.className = 'auth-alert';
 }
 
-// ── Field error helpers ──
 function setError(inputEl, errEl, msg) {
   inputEl.classList.add('is-error');
   inputEl.classList.remove('is-success');
@@ -242,12 +231,10 @@ function clearAllErrors() {
   });
 }
 
-// ── Validation ──
 function isValidEmail(email) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 }
 
-// ── Password visibility toggle ──
 function setupEyeToggle(btnId, inputId) {
   const btn = document.getElementById(btnId);
   const inp = document.getElementById(inputId);
@@ -263,13 +250,11 @@ setupEyeToggle('toggleLoginPass', 'loginPassword');
 setupEyeToggle('toggleRegPass',   'regPassword');
 setupEyeToggle('toggleRegPassConfirm', 'regPasswordConfirm');
 
-// ── Loading state ──
 function setLoading(btn, state) {
   btn.disabled = state;
   btn.classList.toggle('loading', state);
 }
 
-// ── FORM: Masuk ──
 formMasuk.addEventListener('submit', async (e) => {
   e.preventDefault();
   clearAlert();
@@ -315,7 +300,6 @@ formMasuk.addEventListener('submit', async (e) => {
   }
 });
 
-// ── FORM: Daftar ──
 formDaftar.addEventListener('submit', async (e) => {
   e.preventDefault();
   clearAlert();
@@ -385,20 +369,19 @@ formDaftar.addEventListener('submit', async (e) => {
   }
 });
 
-// ── Google Login Buttons ──
 async function handleGoogleLogin(btnId) {
   const btn = document.getElementById(btnId);
   if (!btn) return;
-  
+
   clearAlert();
-  // Simple loading feedback on Google button
+
   const originalText = btn.innerHTML;
   btn.innerHTML = 'Memuat...';
   btn.style.opacity = '0.7';
   btn.style.pointerEvents = 'none';
 
   const result = await Auth.googleLogin();
-  
+
   if (result.ok) {
     showAlert('✓ ' + result.message, 'success');
     setTimeout(() => { redirectAfterLogin(result.isAdmin); }, 900);
@@ -416,17 +399,14 @@ const btnGoogleDaftar = document.getElementById('btnGoogleDaftar');
 if (btnGoogleMasuk) btnGoogleMasuk.addEventListener('click', () => handleGoogleLogin('btnGoogleMasuk'));
 if (btnGoogleDaftar) btnGoogleDaftar.addEventListener('click', () => handleGoogleLogin('btnGoogleDaftar'));
 
-// ── Check tab dari URL param ──
-// Contoh: /login/?tab=daftar
 const urlParams = new URLSearchParams(window.location.search);
 if (urlParams.get('tab') === 'daftar') {
   activateTab('daftar');
 }
 
-// ── Check Action URL param ──
 if (urlParams.get('action') === 'logout') {
   Auth.clearSession();
-  // Bersihkan parameter url agar tidak tertahan di status logout
+
   window.history.replaceState({}, document.title, window.location.pathname);
   showAlert('Anda telah berhasil keluar.', 'success');
 }

@@ -16,7 +16,6 @@
 
 <body>
 
-  <!-- NAVBAR SIMPLE ADMIN -->
   <nav class="admin-nav">
     <div class="nav-container">
       <div class="nav-logo">
@@ -35,14 +34,12 @@
       <p>Kelola data pengguna dan pesanan Nusantara Weaveverse.</p>
     </header>
 
-    <!-- TAB NAV -->
     <div class="admin-tabs">
       <button class="tab-btn active" data-target="panel-users">Data Pengguna</button>
       <button class="tab-btn" data-target="panel-orders">Data Penjualan</button>
       <button class="tab-btn" data-target="panel-product">Data Produk</button>
     </div>
 
-    <!-- PANEL USERS -->
     <section id="panel-users" class="admin-panel active">
       <div class="panel-header">
         <h2>Daftar Pengguna Terdaftar</h2>
@@ -68,7 +65,6 @@
       </div>
     </section>
 
-    <!-- PANEL ORDERS -->
     <section id="panel-orders" class="admin-panel">
       <div class="panel-header">
         <h2>Daftar Pesanan (Checkout)</h2>
@@ -97,28 +93,31 @@
       </div>
     </section>
 
-    <!-- PANEL PRODUCT -->
     <section id="panel-product" class="admin-panel">
       <div class="panel-header">
         <h2>Pengaturan Produk</h2>
+        <button class="btn-refresh" id="btnRefreshProducts">↻ Muat Ulang</button>
+      </div>
+
+      <div class="product-selector-grid" id="productSelectorGrid">
+
       </div>
 
       <div class="product-edit-layout">
 
-        <!-- Preview Card -->
         <div class="product-preview-card">
           <div class="preview-label">Preview Produk</div>
           <div class="preview-img-wrap">
-            <img src="../assets/bajurok.png" alt="Preview Produk" class="preview-img" />
+            <img src="../assets/bajurok.png" alt="Preview Produk" class="preview-img" id="previewImg" />
           </div>
           <div class="preview-meta">
             <p class="preview-name" id="previewName">Sasmita Nusantara</p>
             <p class="preview-price" id="previewPrice">Rp1.050.000</p>
+            <p class="preview-desc" id="previewDesc"></p>
           </div>
-          <div class="preview-badge">Produk Aktif</div>
+          <div class="preview-badge" id="previewBadge">Produk Aktif</div>
         </div>
 
-        <!-- Edit Form -->
         <div class="product-form-card">
           <div class="form-card-header">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
@@ -144,6 +143,15 @@
               <span class="prod-form-hint">Masukkan angka saja (contoh: 1050000). Format Rp dan titik akan ditambahkan otomatis.</span>
             </div>
 
+            <div class="prod-form-group">
+              <label for="prodDescInput" class="prod-form-label">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                Deskripsi Produk
+              </label>
+              <textarea id="prodDescInput" class="prod-form-input prod-form-textarea" rows="4" placeholder="Masukkan deskripsi produk..." required></textarea>
+              <span class="prod-form-hint">Deskripsi ini akan tampil pada modal detail produk dan halaman checkout.</span>
+            </div>
+
             <div class="prod-form-actions">
               <button type="submit" id="btnSaveProduct" class="btn-save-product">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><polyline points="20 6 9 17 4 12"/></svg>
@@ -161,7 +169,6 @@
 
   <script src="script.js"></script>
 
-  <!-- Firebase SDK & Admin Logic -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.11.1/firebase-app.js";
     import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.11.1/firebase-auth.js";
@@ -177,44 +184,55 @@
       measurementId: "G-VD9F5DLNWJ"
     };
 
-    const app = initializeApp(firebaseConfig, 'admin-app');
+    const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
 
-    // ── Auth Guard: hanya admin yang boleh masuk ──
     onAuthStateChanged(auth, async (user) => {
-      // 1. Jika tidak ada user Firebase, langsung cek localStorage
-      const session = JSON.parse(localStorage.getItem('nuweav_session') || 'null');
+
+      let session = null;
+      try {
+        session = JSON.parse(localStorage.getItem('nuweav_session') || 'null');
+      } catch (e) {
+        session = null;
+      }
+      const sessionRole = (session && session.role ? session.role : '').toString().trim().toLowerCase();
 
       if (!user) {
-        // Jika di localStorage juga tidak ada atau bukan admin, usir ke login
-        if (!session || session.role !== 'admin') {
-          console.log("Akses ditolak: Sesi tidak ditemukan.");
+
+        if (!session || sessionRole !== 'admin') {
+          const msg = `Akses ditolak: Sesi login Firebase tidak ditemukan (user=null, localStorage role=${session ? session.role : 'kosong'}). Silakan login ulang.`;
+          console.warn(msg);
+          alert(msg);
           window.location.replace('../login/');
           return;
         }
+        const emailEl = document.getElementById('adminEmail');
+        if (emailEl && session.email) emailEl.textContent = session.email;
       }
 
-      // 2. Jika ada user Firebase, verifikasi ulang role-nya di Firestore (Keamanan Ganda)
       if (user) {
         try {
-          const { getDoc, doc } = await import("https://www.gstatic.com/firebasejs/10.11.1/firebase-firestore.js");
           const userDoc = await getDoc(doc(db, "users", user.uid));
           const userData = userDoc.exists() ? userDoc.data() : {};
+          const role = (userData.role || '').toString().trim().toLowerCase();
 
-          if (userData.role !== 'admin') {
-            console.warn("Akses ditolak: User bukan admin.");
+          if (!userDoc.exists() || role !== 'admin') {
+            const detail = !userDoc.exists()
+              ? `Dokumen users/${user.uid} tidak ditemukan di Firestore.`
+              : `Field role terbaca "${userData.role}" (harus "admin").`;
+            const msg = `Akses admin ditolak untuk ${user.email}.\nUID: ${user.uid}\nPenyebab: ${detail}`;
+            console.warn(msg);
+            alert(msg);
             localStorage.removeItem('nuweav_session');
             await signOut(auth);
             window.location.replace('../login/');
             return;
           }
-          
-          // Tampilkan email admin
+
           const emailEl = document.getElementById('adminEmail');
           if (emailEl) emailEl.textContent = user.email;
-          
-          // Sync localStorage jika role sudah diverifikasi
+
           localStorage.setItem('nuweav_session', JSON.stringify({
             nama: userData.nama || user.email.split('@')[0],
             email: user.email,
@@ -222,39 +240,35 @@
           }));
         } catch (e) {
           console.error('Gagal verifikasi role:', e);
-          // Jika gagal verifikasi database (misal: offline), 
-          // tetap izinkan hanya jika localStorage valid (fallback sementara)
-          if (!session || session.role !== 'admin') {
+
+          if (!session || sessionRole !== 'admin') {
+            alert(`Gagal memverifikasi role admin di Firestore:\n${e.code || ''} ${e.message || e}`);
             window.location.replace('../login/');
             return;
           }
         }
       }
 
-      // Muat data jika lolos seleksi
       loadUsers();
       loadOrders();
       loadProduct();
     });
 
-    // ── Logout: Langsung Akhiri Sesi & Kembali ke Home ──
     document.getElementById('btnLogout').addEventListener('click', async () => {
       if (confirm('Apakah Anda yakin ingin keluar?')) {
-        // Bersihkan localStorage agar instan
-        localStorage.clear(); 
-        
+
+        localStorage.clear();
+
         try {
           await signOut(auth);
         } catch (err) {
           console.error("Firebase Signout Error:", err);
         }
-        
-        // Langsung lempar ke halaman utama (Home)
+
         window.location.replace('../');
       }
     });
 
-    // ── Load Data Users dari Firestore ──
     async function loadUsers() {
       const tbody = document.getElementById('usersTbody');
       tbody.innerHTML = `<tr><td colspan="5" class="empty-msg loading-msg">⏳ Memuat data pengguna...</td></tr>`;
@@ -290,7 +304,6 @@
       }
     }
 
-    // ── Load Data Orders dari Firestore ──
     async function loadOrders() {
       const tbody = document.getElementById('ordersTbody');
       tbody.innerHTML = `<tr><td colspan="8" class="empty-msg loading-msg">⏳ Memuat data pesanan...</td></tr>`;
@@ -343,13 +356,11 @@
       }
     }
 
-    // ── Toggle Status Menu ──
     window.toggleStatusMenu = (orderId) => {
       const allWrappers = document.querySelectorAll('.status-wrapper');
       const targetMenu = document.getElementById(`menu-${orderId}`);
       const targetWrapper = targetMenu ? targetMenu.closest('.status-wrapper') : null;
 
-      // Tutup semua yang lain
       allWrappers.forEach(w => {
         if (w !== targetWrapper) {
           w.classList.remove('open');
@@ -358,26 +369,23 @@
         }
       });
 
-      // Toggle yang diklik
       if (targetWrapper && targetMenu) {
         targetWrapper.classList.toggle('open');
         targetMenu.classList.toggle('open');
       }
     };
 
-    // ── Update Order Status ──
     window.updateStatus = async (orderId, newStatus) => {
       try {
         const orderRef = doc(db, 'orders', orderId);
         await updateDoc(orderRef, { status: newStatus });
-        loadOrders(); // Refresh table
+        loadOrders();
       } catch (err) {
         console.error('Error updating status:', err);
         alert('⚠️ Gagal memperbarui status.');
       }
     };
 
-    // Tutup menu jika klik di luar
     document.addEventListener('click', (e) => {
       if (!e.target.closest('.status-wrapper')) {
         document.querySelectorAll('.status-wrapper').forEach(w => w.classList.remove('open'));
@@ -385,54 +393,155 @@
       }
     });
 
-    // ── Tombol Refresh ──
     document.getElementById('btnRefreshUsers').addEventListener('click', loadUsers);
     document.getElementById('btnRefreshOrders').addEventListener('click', loadOrders);
+    document.getElementById('btnRefreshProducts').addEventListener('click', loadProduct);
 
-    // ── Load & Save Data Produk ──
+    const ADMIN_PRODUCTS = [
+      {
+        id: 'sasmita',
+        nama: 'Sasmita Nusantara',
+        harga: '1050000',
+        desc: '"Mengukir Makna dalam Setiap Karya. Menghadirkan harmoni tradisi dan estetika modern dalam satu isyarat indah."',
+        img: '../assets/bajurok.png',
+        tag: 'Utama (3D)'
+      },
+      {
+        id: 'dualy-collar',
+        nama: 'Dualy Collar',
+        harga: '85000',
+        desc: 'Dualy Collar adalah kerah lepas-pasang yang bisa dipakai bolak-balik dengan dua tampilan berbeda. Cukup pasangkan di atas kaos, sweater, atau dress polos untuk menciptakan tampilan baru.',
+        img: '../assets/produk/dualy-collar-1.jpeg',
+        tag: '2 Model'
+      },
+      {
+        id: 'lippie-loop',
+        nama: 'Lip Keychain — Lippie Loop',
+        harga: '45000',
+        desc: 'Kenalin Lippie Loop, gantungan kunci praktis khusus buat menyimpan lip balm atau lip gloss favoritmu dengan tetap melestarikan budaya dengan satu langkah mengurangi limbah.',
+        img: '../assets/produk/lippie-loop-1.jpeg',
+        tag: 'Aksesoris'
+      },
+      {
+        id: 'nara-sash',
+        nama: 'Obi Belt — Nara Sash',
+        harga: '135000',
+        desc: 'Nara Sash adalah obi belt dengan potongan yang rapi dan nyaman dipakai seharian. Cocok dipadukan dengan kemeja polos, tunik, atau dress supaya siluet tubuh terlihat lebih terstruktur dan effortless.',
+        img: '../assets/produk/nara-sash.jpeg',
+        tag: 'Obi Belt'
+      },
+      {
+        id: 'scrunchie-cloud',
+        nama: 'Cloud Scrunchie',
+        harga: '25000',
+        desc: 'Cloud Scrunchie punya desain mengembang seperti awan yang pas untuk mengikat rambut tanpa bikin pusing atau meninggalkan bekas ikatan yang kaku, dengan gabungan perca kain batik.',
+        img: '../assets/produk/scrunchie-cloud.jpeg',
+        tag: 'Varian Scrunchie'
+      },
+      {
+        id: 'scrunchie-ruffle',
+        nama: 'Ruffle Scrunchie',
+        harga: '30000',
+        desc: 'Beda dari versi basic, Ruffle Scrunchie hadir dengan aksen lipatan bergelombang yang memberi volume ekstra. Dipakai mengikat rambut atau sekadar dilingkarkan di pergelangan tangan sama-sama kelihatan stylish.',
+        img: '../assets/produk/scrunchie-ruffle.jpeg',
+        tag: 'Varian Scrunchie'
+      }
+    ];
+
+    let selectedProductId = ADMIN_PRODUCTS[0].id;
+
+    function formatRupiah(val) {
+      const num = parseInt(String(val || '').replace(/\D/g, ''), 10);
+      if (isNaN(num)) return 'Rp0';
+      return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(num);
+    }
+
+    function renderProductSelector() {
+      const grid = document.getElementById('productSelectorGrid');
+      if (!grid) return;
+
+      grid.innerHTML = ADMIN_PRODUCTS.map(p => `
+        <button type="button" class="prod-select-card ${p.id === selectedProductId ? 'active' : ''}" data-prod-id="${p.id}">
+          <img src="${p.img}" alt="${p.nama}" class="prod-select-thumb" />
+          <div class="prod-select-info">
+            <span class="prod-select-tag">${p.tag}</span>
+            <span class="prod-select-name">${p.nama}</span>
+            <span class="prod-select-price">${formatRupiah(p.harga)}</span>
+          </div>
+        </button>
+      `).join('');
+
+      grid.querySelectorAll('.prod-select-card').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectProduct(btn.dataset.prodId);
+        });
+      });
+    }
+
+    function selectProduct(prodId) {
+      const product = ADMIN_PRODUCTS.find(p => p.id === prodId);
+      if (!product) return;
+      selectedProductId = product.id;
+
+      const nameEl   = document.getElementById('prodNameInput');
+      const priceEl  = document.getElementById('prodPriceInput');
+      const descEl   = document.getElementById('prodDescInput');
+      const prevImg  = document.getElementById('previewImg');
+      const prevBadge= document.getElementById('previewBadge');
+
+      if (nameEl)   nameEl.value = product.nama || '';
+      if (priceEl)  priceEl.value = String(product.harga || '').replace(/\D/g, '');
+      if (descEl)   descEl.value = product.desc || '';
+      if (prevImg)  { prevImg.src = product.img; prevImg.alt = product.nama; }
+      if (prevBadge) prevBadge.textContent = product.tag;
+
+      renderProductSelector();
+      updatePreview();
+    }
+
     async function loadProduct() {
       try {
-        const prodDoc = await getDoc(doc(db, 'products', 'sasmita'));
-        const data = prodDoc.exists() ? prodDoc.data() : { nama: 'Sasmita Nusantara', harga: '1050000' };
-        
-        const nameEl  = document.getElementById('prodNameInput');
-        const priceEl = document.getElementById('prodPriceInput');
-        if (nameEl)  nameEl.value  = data.nama  || '';
-        if (priceEl) {
-          let rawPrice = data.harga || '';
-          if (typeof rawPrice === 'string') {
-            rawPrice = rawPrice.replace(/\D/g, ''); // bersihkan format lama jika ada
+        const snapshot = await getDocs(collection(db, 'products'));
+        snapshot.forEach(docSnap => {
+          const item = ADMIN_PRODUCTS.find(p => p.id === docSnap.id);
+          if (item) {
+            const data = docSnap.data();
+            if (data.nama) item.nama = data.nama;
+            if (data.harga !== undefined && data.harga !== '') {
+              item.harga = String(data.harga).replace(/\D/g, '');
+            }
+            if (data.deskripsi || data.desc) {
+              item.desc = data.deskripsi || data.desc;
+            }
           }
-          priceEl.value = rawPrice;
-        }
-
-        // Sync preview
-        updatePreview();
+        });
       } catch (err) {
         console.error('Error memuat data produk:', err);
       }
+      selectProduct(selectedProductId);
     }
 
-    // Live preview saat mengetik
     function updatePreview() {
-      const nameEl   = document.getElementById('prodNameInput');
-      const priceEl  = document.getElementById('prodPriceInput');
-      const prevName = document.getElementById('previewName');
-      const prevPrice= document.getElementById('previewPrice');
-      
+      const nameEl    = document.getElementById('prodNameInput');
+      const priceEl   = document.getElementById('prodPriceInput');
+      const descEl    = document.getElementById('prodDescInput');
+      const prevName  = document.getElementById('previewName');
+      const prevPrice = document.getElementById('previewPrice');
+      const prevDesc  = document.getElementById('previewDesc');
+
       if (prevName  && nameEl)  prevName.textContent  = nameEl.value  || 'Nama Produk';
       if (prevPrice && priceEl) {
         const priceVal = priceEl.value;
-        if (priceVal) {
-          prevPrice.textContent = new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(priceVal);
-        } else {
-          prevPrice.textContent = 'Rp0';
-        }
+        prevPrice.textContent = priceVal ? formatRupiah(priceVal) : 'Rp0';
+      }
+      if (prevDesc && descEl) {
+        prevDesc.textContent = descEl.value.trim();
       }
     }
 
     document.getElementById('prodNameInput').addEventListener('input', updatePreview);
     document.getElementById('prodPriceInput').addEventListener('input', updatePreview);
+    document.getElementById('prodDescInput').addEventListener('input', updatePreview);
 
     document.getElementById('productForm').addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -445,12 +554,21 @@
       statusEl.textContent = '';
       statusEl.className = 'prod-save-status';
 
-      const nama  = document.getElementById('prodNameInput').value.trim();
-      const harga = document.getElementById('prodPriceInput').value.trim();
+      const nama      = document.getElementById('prodNameInput').value.trim();
+      const harga     = document.getElementById('prodPriceInput').value.trim().replace(/\D/g, '');
+      const deskripsi = document.getElementById('prodDescInput').value.trim();
 
       try {
-        await setDoc(doc(db, 'products', 'sasmita'), { nama, harga }, { merge: true });
-        statusEl.textContent = '✓ Perubahan berhasil disimpan!';
+        await setDoc(doc(db, 'products', selectedProductId), { nama, harga, deskripsi }, { merge: true });
+        const item = ADMIN_PRODUCTS.find(p => p.id === selectedProductId);
+        if (item) {
+          item.nama = nama;
+          item.harga = harga;
+          item.desc = deskripsi;
+        }
+        renderProductSelector();
+        updatePreview();
+        statusEl.textContent = `✓ Perubahan untuk "${nama}" berhasil disimpan!`;
         statusEl.className = 'prod-save-status success';
       } catch (err) {
         console.error('Error menyimpan produk:', err);
@@ -459,7 +577,7 @@
       } finally {
         btnSpan.textContent = 'Simpan Perubahan';
         btn.disabled = false;
-        // Hilangkan status setelah 4 detik
+
         setTimeout(() => {
           statusEl.textContent = '';
           statusEl.className = 'prod-save-status';

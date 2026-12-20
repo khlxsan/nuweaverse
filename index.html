@@ -14,7 +14,6 @@
 </head>
 <body>
 
-  <!-- ══════════ NAVBAR ══════════ -->
   <nav class="navbar" id="navbar">
     <div class="nav-container">
       <div class="nav-logo">
@@ -28,7 +27,7 @@
         <li><a href="#impact" class="nav-link">Dampak</a></li>
       </ul>
       <div class="nav-auth" id="navAuth">
-        <!-- Diisi oleh script.js berdasarkan status login -->
+
       </div>
       <button class="hamburger" id="hamburger" aria-label="Toggle menu">
         <span></span><span></span><span></span>
@@ -36,7 +35,6 @@
     </div>
   </nav>
 
-  <!-- ══════════ HERO ══════════ -->
   <section class="hero" id="hero">
     <div class="hero-overlay"></div>
     <div class="hero-content">
@@ -57,28 +55,25 @@
   </video>
   </section>
 
-  <!-- ══════════ ABOUT ══════════ -->
   <section class="about" id="about">
     <div class="container">
       <div class="about-grid">
 
-        <!-- LEFT: Logo card with animations -->
         <div class="about-visual">
           <div class="about-card" id="aboutCard">
-            <!-- Floating decorative orbs -->
+
             <div class="orb orb-1"></div>
             <div class="orb orb-2"></div>
             <div class="orb orb-3"></div>
-            <!-- Logo image -->
+
             <img src="assets/logobg.png" alt="Nuweav Nusantara Weaveverse logo" class="about-logo-img" id="aboutLogo" />
-            <!-- Rotating ring -->
+
             <div class="about-ring"></div>
-            <!-- Hover shimmer -->
+
             <div class="about-shimmer"></div>
           </div>
         </div>
 
-        <!-- RIGHT: Text content -->
         <div class="about-content">
           <p class="section-eyebrow">About Nusantara Weaveverse (Nuweav)</p>
           <h2 class="about-title">Luhur dalam Tradisi,<br />Mutakhir dalam Inovasi</h2>
@@ -100,76 +95,70 @@
     </div>
   </section>
 
-  <!-- ══════════ KATALOG PRODUK ══════════ -->
   <section class="catalog" id="catalog">
     <div class="container">
       <div class="section-header">
         <h2 class="section-title">Katalog Produk</h2>
         <p class="section-sub">Temukan koleksi batik eksklusif kami</p>
       </div>
-      <div class="catalog-grid">
-        
-        <!-- Product 1 (Active/Featured) -->
-        <div class="catalog-item active-item" id="prod1">
-          <div class="item-img-box">
-            <img src="assets/bajurok.png" alt="Sasmita Nusantara" class="item-img" />
-          </div>
-          <div class="item-info">
-            <h3 class="item-title">Sasmita Nusantara</h3>
-            <p class="item-sub">Mengukir Makna Dalam Setiap Karya</p>
-          </div>
-        </div>
+      <div class="catalog-clip" id="catalogClip">
+        <div class="catalog-grid catalog-track" id="catalogTrack">
 
-        <!-- Product 2 (Placeholder) -->
-        <div class="catalog-item placeholder-item">
-          <div class="placeholder-box">
-            <div class="placeholder-content">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="hourglass-icon">
-                <path d="M5 22h14"></path>
-                <path d="M5 2h14"></path>
-                <path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"></path>
-                <path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"></path>
-              </svg>
-              <p>Something big is dropping.</p>
+          <div class="catalog-item active-item" id="prod1" data-product="sasmita">
+            <div class="item-img-box">
+              <img src="assets/bajurok.png" alt="Sasmita Nusantara" class="item-img" />
+            </div>
+            <div class="item-info">
+              <h3 class="item-title">Sasmita Nusantara</h3>
+              <p class="item-sub">Mengukir Makna Dalam Setiap Karya</p>
             </div>
           </div>
-        </div>
 
-        <!-- Product 3 (Placeholder) -->
-        <div class="catalog-item placeholder-item">
-          <div class="placeholder-box">
-            <div class="placeholder-content">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="hourglass-icon">
-                <path d="M5 22h14"></path>
-                <path d="M5 2h14"></path>
-                <path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"></path>
-                <path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"></path>
-              </svg>
-              <p>Something big is dropping.</p>
+          <div class="catalog-item active-item" data-product="dualy-collar">
+            <div class="item-img-box">
+              <img src="assets/produk/dualy-collar-1.jpeg" alt="Dualy Collar" class="item-img item-img--photo" />
+            </div>
+            <div class="item-info">
+              <h3 class="item-title">Dualy Collar</h3>
+              <p class="item-sub">1 kerah dengan 2 model</p>
             </div>
           </div>
-        </div>
 
-        <!-- Product 4 (Placeholder) -->
-        <div class="catalog-item placeholder-item">
-          <div class="placeholder-box">
-            <div class="placeholder-content">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="hourglass-icon">
-                <path d="M5 22h14"></path>
-                <path d="M5 2h14"></path>
-                <path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"></path>
-                <path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"></path>
-              </svg>
-              <p>Something big is dropping.</p>
+          <div class="catalog-item active-item" data-product="lippie-loop">
+            <div class="item-img-box">
+              <img src="assets/produk/lippie-loop-1.jpeg" alt="Lip Keychain — Lippie Loop" class="item-img item-img--photo" />
+            </div>
+            <div class="item-info">
+              <h3 class="item-title">Lip Keychain — Lippie Loop</h3>
+              <p class="item-sub">Sentuhan Nusantara yang praktis, bikin lipstik favorit selalu dekat.</p>
             </div>
           </div>
-        </div>
 
+          <div class="catalog-item active-item" data-product="nara-sash">
+            <div class="item-img-box">
+              <img src="assets/produk/nara-sash.jpeg" alt="Obi Belt — Nara Sash" class="item-img item-img--photo" />
+            </div>
+            <div class="item-info">
+              <h3 class="item-title">Obi Belt — Nara Sash</h3>
+              <p class="item-sub">Satu ikatan manis, dengan sentuhan kain nusantara</p>
+            </div>
+          </div>
+
+          <div class="catalog-item active-item" data-product="scrunchie">
+            <div class="item-img-box">
+              <img src="assets/produk/scrunchie-ruffle.jpeg" alt="Ruffle & Cloud Scrunchie" class="item-img item-img--photo" />
+            </div>
+            <div class="item-info">
+              <h3 class="item-title">Ruffle &amp; Cloud Scrunchie</h3>
+              <p class="item-sub">Pilihan desain puff mengembang &amp; lipatan bergelombang</p>
+            </div>
+          </div>
+
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- ══════════ FILOSOFI MOTIF ══════════ -->
   <section class="motif" id="motif">
     <div class="container">
 
@@ -180,7 +169,6 @@
         </div>
       </div>
 
-      <!-- [left-arrow] [overflow-clip] [right-arrow] -->
       <div class="motif-row">
 
         <button class="motif-arr motif-arr-left motif-hidden" id="motifLeft" aria-label="Sebelumnya">
@@ -252,8 +240,8 @@
               </div>
             </div>
 
-          </div><!-- /motif-track -->
-        </div><!-- /motif-clip -->
+          </div>
+        </div>
 
         <button class="motif-arr motif-arr-right" id="motifRight" aria-label="Selanjutnya">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -261,11 +249,10 @@
           </svg>
         </button>
 
-      </div><!-- /motif-row -->
+      </div>
     </div>
   </section>
 
-    <!-- ══════════ MODAL FILOSOFI ══════════ -->
   <div class="motif-modal" id="motifModal" role="dialog" aria-modal="true" aria-label="Filosofi Motif">
     <div class="modal-backdrop" id="modalBackdrop"></div>
     <div class="modal-panel" id="modalPanel">
@@ -283,18 +270,16 @@
     </div>
   </div>
 
-  <!-- ══════════ MODAL PRODUK 3D ══════════ -->
   <div class="prod-modal" id="prodModal" role="dialog" aria-modal="true" aria-label="Detail Produk">
     <div class="modal-backdrop" id="prodModalBackdrop"></div>
     <div class="prod-panel">
       <button class="modal-close" id="prodModalClose" aria-label="Tutup">&times;</button>
-      
-      <!-- Kiri: 3D Model -->
-      <div class="prod-3d-wrap">
-        <model-viewer 
-          src="assets/kebaya.glb" 
-          camera-controls 
-          auto-rotate 
+
+      <div class="prod-3d-wrap" id="prod3dWrap">
+        <model-viewer
+          src="assets/kebaya.glb"
+          camera-controls
+          auto-rotate
           disable-zoom
           disable-pan
           scale="1.15 1.15 1.15"
@@ -303,7 +288,7 @@
           shadow-intensity="1"
           exposure="1"
           alt="3D Model Kebaya">
-          <!-- Loading Indicator -->
+
           <div class="progress-bar hide" slot="progress-bar">
             <div class="update-bar"></div>
             <div class="progress-text" id="modelProgressText">Memuat 3D... 0%</div>
@@ -312,23 +297,35 @@
         </model-viewer>
       </div>
 
-      <!-- Kanan: Konten Teks -->
+      <div class="prod-gallery-wrap hide" id="prodGalleryWrap">
+        <div class="prod-gallery-main">
+          <img src="" alt="" id="prodMainImg" class="prod-main-img" />
+        </div>
+        <div class="prod-gallery-thumbs hide" id="prodGalleryThumbs"></div>
+      </div>
+
       <div class="prod-info-box">
         <div class="prod-info-inner">
-          <h2 class="prod-title">Sasmita Nusantara</h2>
+          <h2 class="prod-title" id="prodModalTitle">Sasmita Nusantara</h2>
           <div class="prod-divider"></div>
-          
-          <div class="prod-desc">
-            <p class="prod-quote">"Mengukir Makna dalam Setiap Karya. Menghadirkan harmoni tradisi dan estetika modern dalam satu isyarat indah."</p>
+
+          <div class="prod-variants hide" id="prodVariants">
+            <span class="variant-label">Pilih Varian</span>
+            <div class="variant-pills" id="variantPills"></div>
           </div>
-          
+
+          <div class="prod-desc">
+            <p class="prod-tagline hide" id="prodModalTagline"></p>
+            <p class="prod-quote" id="prodModalDesc">"Mengukir Makna dalam Setiap Karya. Menghadirkan harmoni tradisi dan estetika modern dalam satu isyarat indah."</p>
+          </div>
+
           <div class="prod-action-area">
             <div class="prod-price-box">
               <span class="price-label">Harga</span>
-              <span class="prod-price">Rp1.050.000</span>
+              <span class="prod-price" id="prodModalPrice">Rp1.050.000</span>
             </div>
-            
-            <a href="checkout/" class="btn-beli-elegant">
+
+            <a href="checkout/?product=sasmita" class="btn-beli-elegant" id="prodCheckoutBtn">
               <span>Pesan</span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
             </a>
@@ -339,20 +336,19 @@
     </div>
   </div>
 
-  <!-- ══════════ NADI KEBERLANJUTAN ══════════ -->
   <section class="sustainability" id="sustainability">
     <div class="container">
       <div class="sustain-inner">
         <div class="section-header sustain-clean-header">
           <h2 class="section-eyebrow">Nadi Keberlanjutan</h2>
           <h1 class="section-title">Jejak Kami, Langkah Anda</h1>
-          <p class="sustain-desc"> 
+          <p class="sustain-desc">
             Setiap lembar kain yang Anda kenakan dari Nusantara Weaveverse adalah bentuk dukungan nyata bagi lingkungan dan kesejahteraan komunitas penjahit lokal. Anda tidak hanya memakai pakaian; Anda memakai sebuah perubahan.
           </p>
         </div>
 
         <div class="sustain-grid">
-          
+
           <div class="sustain-item">
             <button class="sustain-btn">
               <div class="sustain-icon">
@@ -416,7 +412,6 @@
     </div>
   </section>
 
-  <!-- ══════════ LIVE IMPACT DATA ══════════ -->
   <section class="impact" id="impact">
     <div class="impact-bg-pattern"></div>
     <div class="container">
@@ -454,7 +449,6 @@
     </div>
   </section>
 
-  <!-- ══════════ FOOTER ══════════ -->
   <footer class="footer" id="footer">
     <div class="container footer-flex">
       <div class="footer-left">
@@ -473,14 +467,12 @@
     </div>
   </footer>
 
-  <!-- Model-viewer library for 3D rendering -->
   <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
   <script src="script.js"></script>
 
-  <!-- Firebase SDK -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.11.1/firebase-app.js";
-    import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.11.1/firebase-firestore.js";
+    import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.11.1/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyDhGgZxUNSseZJMVBLuO0XVm7X7eCIoois",
@@ -495,39 +487,21 @@
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
 
-    // Fetch product data
     async function loadProductData() {
       try {
-        const prodDoc = await getDoc(doc(db, 'products', 'sasmita'));
-        if (prodDoc.exists()) {
-          const data = prodDoc.data();
-          const nama = data.nama;
-          let harga = data.harga;
-
-          if (nama) {
-            const catalogTitle = document.querySelector('.catalog-item.active-item .item-title');
-            if (catalogTitle) catalogTitle.textContent = nama;
-            
-            const modalTitle = document.querySelector('.prod-info-inner .prod-title');
-            if (modalTitle) modalTitle.textContent = nama;
-          }
-
-          if (harga) {
-             // Format angka menjadi Rp (contoh: 1050000 -> Rp1.050.000)
-             const numericVal = parseInt(harga.toString().replace(/\D/g, ''), 10);
-             if (!isNaN(numericVal)) {
-                harga = new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(numericVal);
-             }
-
-            const modalPrice = document.querySelector('.prod-price-box .prod-price');
-            if (modalPrice) modalPrice.textContent = harga;
-          }
+        const snapshot = await getDocs(collection(db, 'products'));
+        const overrides = {};
+        snapshot.forEach(docSnap => {
+          overrides[docSnap.id] = docSnap.data();
+        });
+        if (typeof window.applyFirestoreProducts === 'function') {
+          window.applyFirestoreProducts(overrides);
         }
       } catch (e) {
         console.error("Error fetching product data:", e);
       }
     }
-    
+
     loadProductData();
   </script>
 </body>

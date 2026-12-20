@@ -1,8 +1,86 @@
-// ═══════════════════════════════════════
-// NUWEAV — Main Script
-// ═══════════════════════════════════════
+const PRODUCT_CATALOG = {
+  sasmita: {
+    id: 'sasmita',
+    type: '3d',
+    nama: 'Sasmita Nusantara',
+    tagline: '',
+    desc: '"Mengukir Makna dalam Setiap Karya. Menghadirkan harmoni tradisi dan estetika modern dalam satu isyarat indah."',
+    harga: 1050000
+  },
+  'dualy-collar': {
+    id: 'dualy-collar',
+    type: 'gallery',
+    nama: 'Dualy Collar',
+    tagline: '1 kerah dengan 2 model',
+    desc: 'Dualy Collar adalah kerah lepas-pasang yang bisa dipakai bolak-balik dengan dua tampilan berbeda. Cukup pasangkan di atas kaos, sweater, atau dress polos untuk menciptakan tampilan baru.',
+    harga: 85000,
+    images: [
+      { src: 'assets/produk/dualy-collar-1.jpeg', label: 'Model 1 (Batik)' },
+      { src: 'assets/produk/dualy-collar-2.jpeg', label: 'Model 2 (Sisi Balik)' }
+    ]
+  },
+  'lippie-loop': {
+    id: 'lippie-loop',
+    type: 'gallery',
+    nama: 'Lip Keychain — Lippie Loop',
+    tagline: '"Sentuhan Nusantara yang praktis, bikin lipstik favorit selalu dekat."',
+    desc: 'Kenalin Lippie Loop, gantungan kunci praktis khusus buat menyimpan lip balm atau lip gloss favoritmu dengan tetap melestarikan budaya dengan satu langkah mengurangi limbah.',
+    harga: 45000,
+    images: [
+      { src: 'assets/produk/lippie-loop-1.jpeg', label: 'Pilihan Motif' },
+      { src: 'assets/produk/lippie-loop-2.jpeg', label: 'Tampilan Terpasang' }
+    ]
+  },
+  'nara-sash': {
+    id: 'nara-sash',
+    type: 'gallery',
+    nama: 'Obi Belt — Nara Sash',
+    tagline: '"Satu ikatan manis, dengan sentuhan kain nusantara"',
+    desc: 'Nara Sash adalah obi belt dengan potongan yang rapi dan nyaman dipakai seharian. Cocok dipadukan dengan kemeja polos, tunik, atau dress supaya siluet tubuh terlihat lebih terstruktur dan effortless.',
+    harga: 135000,
+    images: [
+      { src: 'assets/produk/nara-sash.jpeg', label: 'Nara Sash' }
+    ]
+  },
+  scrunchie: {
+    id: 'scrunchie',
+    type: 'variants',
+    nama: 'Ruffle & Cloud Scrunchie',
+    variants: [
+      {
+        id: 'scrunchie-cloud',
+        nama: 'Cloud Scrunchie',
+        tagline: 'Desain puff / mengembang',
+        desc: 'Cloud Scrunchie punya desain mengembang seperti awan yang pas untuk mengikat rambut tanpa bikin pusing atau meninggalkan bekas ikatan yang kaku, dengan gabungan perca kain batik.',
+        harga: 25000,
+        images: [
+          { src: 'assets/produk/scrunchie-cloud.jpeg', label: 'Cloud Scrunchie' }
+        ]
+      },
+      {
+        id: 'scrunchie-ruffle',
+        nama: 'Ruffle Scrunchie',
+        tagline: 'Desain bergelombang / bertekstur',
+        desc: 'Beda dari versi basic, Ruffle Scrunchie hadir dengan aksen lipatan bergelombang yang memberi volume ekstra. Dipakai mengikat rambut atau sekadar dilingkarkan di pergelangan tangan sama-sama kelihatan stylish.',
+        harga: 30000,
+        images: [
+          { src: 'assets/produk/scrunchie-ruffle.jpeg', label: 'Ruffle Scrunchie' }
+        ]
+      }
+    ]
+  }
+};
 
-// ── Filosofi data ──
+function formatRupiah(val) {
+  const num = parseInt(String(val).replace(/\D/g, ''), 10);
+  if (isNaN(num)) return String(val || 'Rp0');
+  return new Intl.NumberFormat('id-ID', {
+    style: 'currency',
+    currency: 'IDR',
+    maximumFractionDigits: 0
+  }).format(num);
+}
+
 const MOTIF_DATA = {
   parang: {
     title: 'Motif Parang Rusak',
@@ -53,7 +131,6 @@ const MOTIF_DATA = {
 
 document.addEventListener('DOMContentLoaded', () => {
 
-  // ── 3D Tilt on About Card ──
   const aboutCard = document.getElementById('aboutCard');
   if (aboutCard) {
     aboutCard.addEventListener('mousemove', (e) => {
@@ -69,16 +146,13 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // ══════════════════════════════════════
-  // MOTIF CAROUSEL
-  // ══════════════════════════════════════
   const mTrack  = document.getElementById('motifTrack');
   const mClip   = document.getElementById('motifClip');
   const mSlides = mTrack ? Array.from(mTrack.querySelectorAll('.motif-slide')) : [];
   const mLeft   = document.getElementById('motifLeft');
   const mRight  = document.getElementById('motifRight');
 
-  let mPage = 0; 
+  let mPage = 0;
 
   function getVisibleItems() {
     return window.innerWidth <= 768 ? 1 : 4;
@@ -106,8 +180,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const GAP = 1.2 * parseFloat(getComputedStyle(document.documentElement).fontSize);
     const offset = -(page * (getCardWidth() + GAP));
     if (mTrack) mTrack.style.transform = 'translateX(' + offset + 'px)';
-    
-    // Arrow visibility
+
     if (mLeft)  mLeft.classList.toggle('motif-hidden',  mPage === 0);
     if (mRight) mRight.classList.toggle('motif-hidden', mPage === maxPage);
   }
@@ -115,23 +188,18 @@ document.addEventListener('DOMContentLoaded', () => {
   if (mLeft)  mLeft.addEventListener('click',  () => goMotifPage(mPage - 1));
   if (mRight) mRight.addEventListener('click', () => goMotifPage(mPage + 1));
 
-  // Init
   if (mSlides.length) {
     setSlideWidths();
     goMotifPage(0);
-    window.addEventListener('resize', () => { 
-      setSlideWidths(); 
-      // Ensure page is within bounds on resize
+    window.addEventListener('resize', () => {
+      setSlideWidths();
+
       const maxP = mSlides.length - getVisibleItems();
       if (mPage > maxP) mPage = maxP;
-      goMotifPage(mPage); 
+      goMotifPage(mPage);
     }, { passive: true });
   }
 
-
-  // ══════════════════════════════════════
-  // MOTIF MODAL
-  // ══════════════════════════════════════
   const modal      = document.getElementById('motifModal');
   const modalImg   = document.getElementById('modalImg');
   const modalTitle = document.getElementById('modalTitle');
@@ -165,42 +233,284 @@ document.addEventListener('DOMContentLoaded', () => {
   if (backdrop)   backdrop.addEventListener('click',   closeModal);
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
 
-  // ══════════════════════════════════════
-  // PROD MODAL (3D DETAIL)
-  // ══════════════════════════════════════
-  const prodModal      = document.getElementById('prodModal');
-  const prodModalClose = document.getElementById('prodModalClose');
-  const prodBackdrop   = document.getElementById('prodModalBackdrop');
-  const prodCard1      = document.getElementById('prod1'); // the active item
+  const prodModal         = document.getElementById('prodModal');
+  const prodModalClose    = document.getElementById('prodModalClose');
+  const prodBackdrop      = document.getElementById('prodModalBackdrop');
+  const prod3dWrap        = document.getElementById('prod3dWrap');
+  const prodGalleryWrap   = document.getElementById('prodGalleryWrap');
+  const prodMainImg       = document.getElementById('prodMainImg');
+  const prodGalleryThumbs = document.getElementById('prodGalleryThumbs');
+  const prodModalTitle    = document.getElementById('prodModalTitle');
+  const prodModalTagline  = document.getElementById('prodModalTagline');
+  const prodModalDesc     = document.getElementById('prodModalDesc');
+  const prodModalPrice    = document.getElementById('prodModalPrice');
+  const prodVariantsWrap  = document.getElementById('prodVariants');
+  const variantPills      = document.getElementById('variantPills');
+  const prodCheckoutBtn   = document.getElementById('prodCheckoutBtn');
 
-  function openProdModal() {
-    if (prodModal) prodModal.classList.add('open');
+  let activeProductKey = null;
+  let activeVariantId  = null;
+
+  function renderGallery(images, altText) {
+    if (!prodMainImg || !prodGalleryThumbs) return;
+    prodMainImg.src = images[0].src;
+    prodMainImg.alt = altText;
+
+    if (images.length > 1) {
+      prodGalleryThumbs.innerHTML = images.map((img, idx) => `
+        <button type="button" class="prod-thumb-btn ${idx === 0 ? 'active' : ''}" data-src="${img.src}" aria-label="${img.label || 'Foto ' + (idx + 1)}">
+          <img src="${img.src}" alt="${img.label || altText}" />
+          <span>${img.label || 'Foto ' + (idx + 1)}</span>
+        </button>
+      `).join('');
+      prodGalleryThumbs.classList.remove('hide');
+
+      prodGalleryThumbs.querySelectorAll('.prod-thumb-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          prodMainImg.src = btn.dataset.src;
+          prodGalleryThumbs.querySelectorAll('.prod-thumb-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+        });
+      });
+    } else {
+      prodGalleryThumbs.innerHTML = '';
+      prodGalleryThumbs.classList.add('hide');
+    }
+  }
+
+  function renderVariantDetails(variant) {
+    activeVariantId = variant.id;
+    renderGallery(variant.images, variant.nama);
+    if (prodModalTitle) prodModalTitle.textContent = variant.nama;
+    if (prodModalTagline) {
+      if (variant.tagline) {
+        prodModalTagline.textContent = variant.tagline;
+        prodModalTagline.classList.remove('hide');
+      } else {
+        prodModalTagline.classList.add('hide');
+      }
+    }
+    if (prodModalDesc) prodModalDesc.textContent = variant.desc;
+    if (prodModalPrice) prodModalPrice.textContent = formatRupiah(variant.harga);
+    if (prodCheckoutBtn) prodCheckoutBtn.href = `checkout/?product=${encodeURIComponent(variant.id)}`;
+  }
+
+  function openProdModal(productKey) {
+    const product = PRODUCT_CATALOG[productKey];
+    if (!product || !prodModal) return;
+    activeProductKey = productKey;
+
+    if (product.type === '3d') {
+      activeVariantId = product.id;
+      if (prod3dWrap) prod3dWrap.classList.remove('hide');
+      if (prodGalleryWrap) prodGalleryWrap.classList.add('hide');
+      if (prodVariantsWrap) prodVariantsWrap.classList.add('hide');
+      if (prodModalTitle) prodModalTitle.textContent = product.nama;
+      if (prodModalTagline) prodModalTagline.classList.add('hide');
+      if (prodModalDesc) prodModalDesc.textContent = product.desc;
+      if (prodModalPrice) prodModalPrice.textContent = formatRupiah(product.harga);
+      if (prodCheckoutBtn) prodCheckoutBtn.href = `checkout/?product=${encodeURIComponent(product.id)}`;
+    } else if (product.type === 'variants') {
+      if (prod3dWrap) prod3dWrap.classList.add('hide');
+      if (prodGalleryWrap) prodGalleryWrap.classList.remove('hide');
+      if (prodVariantsWrap) prodVariantsWrap.classList.remove('hide');
+
+      if (variantPills) {
+        variantPills.innerHTML = product.variants.map((v, idx) => `
+          <button type="button" class="variant-pill ${idx === 0 ? 'active' : ''}" data-variant-id="${v.id}">
+            ${v.nama}
+          </button>
+        `).join('');
+
+        variantPills.querySelectorAll('.variant-pill').forEach(pill => {
+          pill.addEventListener('click', () => {
+            const chosen = product.variants.find(v => v.id === pill.dataset.variantId);
+            if (!chosen) return;
+            variantPills.querySelectorAll('.variant-pill').forEach(p => p.classList.remove('active'));
+            pill.classList.add('active');
+            renderVariantDetails(chosen);
+          });
+        });
+      }
+      renderVariantDetails(product.variants[0]);
+    } else {
+      activeVariantId = product.id;
+      if (prod3dWrap) prod3dWrap.classList.add('hide');
+      if (prodGalleryWrap) prodGalleryWrap.classList.remove('hide');
+      if (prodVariantsWrap) prodVariantsWrap.classList.add('hide');
+      renderGallery(product.images, product.nama);
+      if (prodModalTitle) prodModalTitle.textContent = product.nama;
+      if (prodModalTagline) {
+        if (product.tagline) {
+          prodModalTagline.textContent = product.tagline;
+          prodModalTagline.classList.remove('hide');
+        } else {
+          prodModalTagline.classList.add('hide');
+        }
+      }
+      if (prodModalDesc) prodModalDesc.textContent = product.desc;
+      if (prodModalPrice) prodModalPrice.textContent = formatRupiah(product.harga);
+      if (prodCheckoutBtn) prodCheckoutBtn.href = `checkout/?product=${encodeURIComponent(product.id)}`;
+    }
+
+    prodModal.classList.add('open');
     document.body.style.overflow = 'hidden';
   }
+
   function closeProdModal() {
     if (prodModal) prodModal.classList.remove('open');
     document.body.style.overflow = '';
   }
 
-  if (prodCard1) prodCard1.addEventListener('click', openProdModal);
+  const cClip  = document.getElementById('catalogClip');
+  const cTrack = document.getElementById('catalogTrack');
+
+  if (cClip && cTrack) {
+    const origItems = Array.from(cTrack.querySelectorAll('.catalog-item'));
+    const origCount = origItems.length;
+
+    origItems.forEach(item => {
+      const clone = item.cloneNode(true);
+      clone.removeAttribute('id');
+      clone.setAttribute('aria-hidden', 'true');
+      cTrack.appendChild(clone);
+    });
+
+    const allCatalogItems = Array.from(cTrack.querySelectorAll('.catalog-item'));
+    let cIndex = 0;
+    let cTimer = null;
+    let isHovered = false;
+
+    function getCatalogVisibleCount() {
+      if (window.innerWidth <= 540) return 1;
+      if (window.innerWidth <= 768) return 2;
+      return 4;
+    }
+
+    function getCatalogGapPx() {
+      const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+      return (window.innerWidth <= 768 ? 1.25 : 1.5) * rem;
+    }
+
+    function updateCatalogWidths() {
+      const visible = getCatalogVisibleCount();
+      const gap = getCatalogGapPx();
+      const clipWidth = cClip.clientWidth;
+      const cardWidth = visible === 1 ? clipWidth : (clipWidth - (visible - 1) * gap) / visible;
+      allCatalogItems.forEach(el => {
+        el.style.width = cardWidth + 'px';
+      });
+      applyCatalogTransform(false);
+    }
+
+    function applyCatalogTransform(animated = true) {
+      const gap = getCatalogGapPx();
+      const firstWidth = allCatalogItems[0] ? allCatalogItems[0].offsetWidth : 0;
+      const step = firstWidth + gap;
+      cTrack.style.transition = animated ? 'transform 0.65s cubic-bezier(0.4, 0, 0.2, 1)' : 'none';
+      cTrack.style.transform = `translateX(${-(cIndex * step)}px)`;
+    }
+
+    function nextCatalogSlide() {
+      if (isHovered) return;
+      const modalEl = document.getElementById('prodModal');
+      if (modalEl && modalEl.classList.contains('open')) return;
+      cIndex += 1;
+      applyCatalogTransform(true);
+    }
+
+    cTrack.addEventListener('transitionend', () => {
+      if (cIndex >= origCount) {
+        cIndex = 0;
+        applyCatalogTransform(false);
+      }
+    });
+
+    function startCatalogAutoSlide() {
+      if (cTimer) clearInterval(cTimer);
+      cTimer = setInterval(nextCatalogSlide, 3500);
+    }
+
+    cClip.addEventListener('mouseenter', () => { isHovered = true; });
+    cClip.addEventListener('mouseleave', () => { isHovered = false; });
+
+    updateCatalogWidths();
+    startCatalogAutoSlide();
+    window.addEventListener('resize', updateCatalogWidths, { passive: true });
+  }
+
+  if (cTrack) {
+    cTrack.addEventListener('click', (e) => {
+      const card = e.target.closest('.catalog-item[data-product]');
+      if (card) openProdModal(card.dataset.product);
+    });
+  }
+
   if (prodModalClose) prodModalClose.addEventListener('click', closeProdModal);
   if (prodBackdrop) prodBackdrop.addEventListener('click', closeProdModal);
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeProdModal(); });
 
-  // ── Model-viewer progress bar ──
+  function syncCatalogDisplay() {
+    ['sasmita', 'dualy-collar', 'lippie-loop', 'nara-sash'].forEach(key => {
+      const p = PRODUCT_CATALOG[key];
+      if (!p) return;
+      document.querySelectorAll(`.catalog-item[data-product="${key}"] .item-title`).forEach(titleEl => {
+        titleEl.textContent = p.nama;
+      });
+    });
+
+    if (prodModal && prodModal.classList.contains('open') && activeProductKey) {
+      const prod = PRODUCT_CATALOG[activeProductKey];
+      if (prod && prod.type === 'variants') {
+        const activeVar = prod.variants.find(v => v.id === activeVariantId) || prod.variants[0];
+        if (activeVar) renderVariantDetails(activeVar);
+      } else if (prod) {
+        if (prodModalTitle) prodModalTitle.textContent = prod.nama;
+        if (prodModalDesc) prodModalDesc.textContent = prod.desc;
+        if (prodModalPrice) prodModalPrice.textContent = formatRupiah(prod.harga);
+      }
+    }
+  }
+
+  window.applyFirestoreProducts = (overrides) => {
+    if (!overrides || typeof overrides !== 'object') return;
+    Object.keys(overrides).forEach(docId => {
+      const data = overrides[docId];
+      if (!data) return;
+
+      const deskripsi = data.deskripsi || data.desc;
+
+      if (PRODUCT_CATALOG[docId]) {
+        if (data.nama) PRODUCT_CATALOG[docId].nama = data.nama;
+        if (data.harga !== undefined && data.harga !== '') PRODUCT_CATALOG[docId].harga = data.harga;
+        if (deskripsi) PRODUCT_CATALOG[docId].desc = deskripsi;
+      } else if (PRODUCT_CATALOG.scrunchie && PRODUCT_CATALOG.scrunchie.variants) {
+        const variant = PRODUCT_CATALOG.scrunchie.variants.find(v => v.id === docId);
+        if (variant) {
+          if (data.nama) variant.nama = data.nama;
+          if (data.harga !== undefined && data.harga !== '') variant.harga = data.harga;
+          if (deskripsi) variant.desc = deskripsi;
+        }
+      }
+    });
+    syncCatalogDisplay();
+  };
+
+  syncCatalogDisplay();
+
   const modelViewer = document.querySelector('model-viewer');
   if (modelViewer) {
     const progress = modelViewer.querySelector('.progress-bar');
     const updateBar = modelViewer.querySelector('.update-bar');
     const progressText = document.getElementById('modelProgressText');
-    
+
     modelViewer.addEventListener('progress', (event) => {
       const p = event.detail.totalProgress;
       const percentage = Math.round(p * 100);
-      
+
       if (updateBar) updateBar.style.width = `${percentage}%`;
       if (progressText) progressText.textContent = `Memuat 3D... ${percentage}%`;
-      
+
       if (progress) {
         if (p === 1) {
           progress.classList.add('hide');
@@ -211,9 +521,8 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // ── Scroll reveal ──
   const revealEls = document.querySelectorAll(
-    '.about-grid, .catalog-grid, .pillar-card, .stat-item, .section-header, .motif-header'
+    '.about-grid, .catalog-clip, .pillar-card, .stat-item, .section-header, .motif-header'
   );
   revealEls.forEach(el => {
     el.classList.add('reveal');
@@ -232,19 +541,17 @@ document.addEventListener('DOMContentLoaded', () => {
   }, { threshold: 0.1 });
   revealEls.forEach(el => revealObserver.observe(el));
 
-  // ── Stat bar animation ──
   const fills = document.querySelectorAll('.stat-fill');
   const fillObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
-      if (entry.isIntersecting) { 
-        entry.target.classList.add('animated'); 
-        fillObserver.unobserve(entry.target); 
+      if (entry.isIntersecting) {
+        entry.target.classList.add('animated');
+        fillObserver.unobserve(entry.target);
       }
     });
   }, { threshold: 0.5 });
   fills.forEach(f => fillObserver.observe(f));
 
-  // ── Counter animation ──
   const counters = document.querySelectorAll('.stat-number[data-target]');
   const counterObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
@@ -263,10 +570,9 @@ document.addEventListener('DOMContentLoaded', () => {
   }, { threshold: 0.5 });
   counters.forEach(c => counterObserver.observe(c));
 
-  // ── Navbar Scroll Effect ──
   const nav = document.getElementById('navbar');
   const logo = document.querySelector('.nav-logo');
-  
+
   if (nav) {
     window.addEventListener('scroll', () => {
       if (window.scrollY > 50) nav.classList.add('scrolled');
@@ -280,10 +586,9 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // ── Hamburger Menu Toggle ──
   const menuBtn = document.getElementById('hamburger');
   const menuList = document.getElementById('navLinks');
-  
+
   if (menuBtn && menuList) {
     menuBtn.onclick = (e) => {
       e.preventDefault();
@@ -292,11 +597,10 @@ document.addEventListener('DOMContentLoaded', () => {
       document.body.style.overflow = menuList.classList.contains('open') ? 'hidden' : '';
     };
 
-    // Close menu and smoothly scroll when clicking a link
     const links = menuList.querySelectorAll('.nav-link');
     links.forEach(link => {
       link.onclick = (e) => {
-        e.preventDefault(); // Mencegah hashtag muncul di URL
+        e.preventDefault();
 
         const targetId = link.getAttribute('href');
         if (targetId && targetId.startsWith('#')) {
@@ -313,7 +617,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // ── Active nav link on scroll ──
   const sections = document.querySelectorAll('section[id]');
   const navLinkEls = document.querySelectorAll('.nav-link');
   window.addEventListener('scroll', () => {
@@ -325,7 +628,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }, { passive: true });
 
-  // ── Sustain Accordion ──
   const accordionBtns = document.querySelectorAll('.sustain-btn');
   accordionBtns.forEach(btn => {
     btn.addEventListener('click', () => {
@@ -334,9 +636,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // ══════════════════════════════════════
-  // AUTH STATE — Navbar & Checkout Guard
-  // ══════════════════════════════════════
   const navAuth = document.getElementById('navAuth');
 
   function renderNavAuth() {
@@ -344,7 +643,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const raw = localStorage.getItem('nuweav_session');
 
     if (raw) {
-      // User sudah login — tampilkan nama + dropdown logout
+
       const user = JSON.parse(raw);
       const firstName = (user.nama || 'Pengguna').split(' ')[0];
       navAuth.innerHTML = `
@@ -372,7 +671,6 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
       `;
 
-      // Toggle dropdown
       const userBtn = document.getElementById('navUserBtn');
       const dropdown = document.getElementById('navUserDropdown');
       userBtn.addEventListener('click', (e) => {
@@ -385,14 +683,13 @@ document.addEventListener('DOMContentLoaded', () => {
         userBtn.setAttribute('aria-expanded', 'false');
       });
 
-      // Logout
       document.getElementById('navLogout').addEventListener('click', () => {
         localStorage.removeItem('nuweav_session');
         window.location.href = 'login/?action=logout';
       });
 
     } else {
-      // Belum login — tampilkan tombol Masuk
+
       navAuth.innerHTML = `
         <a href="login/" class="nav-login-btn" id="navLoginBtn">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="15" height="15">
@@ -407,18 +704,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
   renderNavAuth();
 
-  // ── Guard tombol "Pesan" → cek login sebelum ke checkout ──
   const btnBeli = document.querySelector('.btn-beli-elegant');
   if (btnBeli) {
     btnBeli.addEventListener('click', (e) => {
       const isLoggedIn = !!localStorage.getItem('nuweav_session');
       if (!isLoggedIn) {
         e.preventDefault();
-        window.location.href = 'login/?tab=masuk&redirect=checkout';
+        const productParam = activeVariantId ? `&product=${encodeURIComponent(activeVariantId)}` : '';
+        window.location.href = `login/?tab=masuk&redirect=checkout${productParam}`;
       }
-      // Jika sudah login, href bawaan (checkout/) berjalan normal
+
     });
   }
 
 });
-

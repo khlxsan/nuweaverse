@@ -1,4 +1,3 @@
-/* admin/style.css */
 :root {
   --clr-bg: #111111;
   --clr-bg-alt: #1a1a1a;
@@ -18,7 +17,6 @@ body {
 }
 h1, h2, a { font-family: 'Noto Serif', serif; }
 
-/* Navbar */
 .admin-nav {
   background: var(--clr-bg-alt);
   border-bottom: 1px solid var(--clr-border);
@@ -55,13 +53,11 @@ h1, h2, a { font-family: 'Noto Serif', serif; }
 }
 .btn-logout:hover { background: var(--clr-border); color: #fff; }
 
-/* Main */
 .admin-main { max-width: 1200px; margin: 2rem auto; padding: 0 2rem; }
 .admin-header { margin-bottom: 2rem; }
 .admin-header h1 { color: var(--clr-gold); font-size: 2rem; margin-bottom: 0.5rem; }
 .admin-header p { color: var(--clr-text-muted); }
 
-/* Tabs */
 .admin-tabs {
   display: flex; gap: 1rem; border-bottom: 1px solid var(--clr-border);
   margin-bottom: 2rem;
@@ -74,22 +70,20 @@ h1, h2, a { font-family: 'Noto Serif', serif; }
 .tab-btn:hover { color: var(--clr-text); }
 .tab-btn.active { color: var(--clr-gold); border-bottom-color: var(--clr-gold); }
 
-/* Panels */
 .admin-panel { display: none; animation: fadeIn 0.3s ease; }
 .admin-panel.active { display: block; }
 @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
 
 .admin-panel h2 { margin-bottom: 1.5rem; font-size: 1.5rem; }
 
-/* Table */
-.table-responsive { 
-  overflow-x: auto; 
-  padding-bottom: 100px; /* Memberi ruang untuk menu agar tidak memicu scrollbar */
-  -ms-overflow-style: none;  /* IE and Edge */
-  scrollbar-width: none;  /* Firefox */
+.table-responsive {
+  overflow-x: auto;
+  padding-bottom: 100px;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 .table-responsive::-webkit-scrollbar {
-  display: none; /* Chrome, Safari and Opera */
+  display: none;
 }
 .data-table {
   width: 100%; border-collapse: collapse; min-width: 600px;
@@ -102,7 +96,6 @@ h1, h2, a { font-family: 'Noto Serif', serif; }
 .data-table tr:hover { background: rgba(255, 255, 255, 0.02); }
 .empty-msg { color: var(--clr-text-muted); font-style: italic; text-align: center; }
 
-/* Panel Header & Refresh Button */
 .panel-header {
   display: flex;
   justify-content: space-between;
@@ -125,7 +118,6 @@ h1, h2, a { font-family: 'Noto Serif', serif; }
   color: var(--clr-text);
 }
 
-/* Badges */
 .badge {
   display: inline-block;
   padding: 0.25rem 0.5rem;
@@ -140,7 +132,6 @@ h1, h2, a { font-family: 'Noto Serif', serif; }
 .badge-done { background: rgba(40, 167, 69, 0.2); color: #28a745; border: 1px solid #28a745; }
 .badge-cancel { background: rgba(220, 53, 69, 0.2); color: #dc3545; border: 1px solid #dc3545; }
 
-/* Custom Status Dropdown (Accordion Style) */
 .status-wrapper {
   position: relative;
   display: inline-block;
@@ -212,7 +203,6 @@ h1, h2, a { font-family: 'Noto Serif', serif; }
   color: var(--clr-text);
 }
 
-/* Table Columns */
 .td-alamat {
   max-width: 250px;
   white-space: nowrap;
@@ -224,9 +214,70 @@ h1, h2, a { font-family: 'Noto Serif', serif; }
   color: var(--clr-gold) !important;
 }
 
-/* ─────────────────────────────────────────
-   PRODUCT SETTINGS PANEL
-───────────────────────────────────────── */
+.product-selector-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.9rem;
+  margin-bottom: 1.5rem;
+}
+.prod-select-card {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.75rem;
+  background: var(--clr-bg-alt);
+  border: 1px solid var(--clr-border);
+  border-radius: 10px;
+  cursor: pointer;
+  text-align: left;
+  color: var(--clr-text);
+  font-family: 'Inter', sans-serif;
+  transition: border-color 0.2s, background 0.2s, transform 0.2s;
+}
+.prod-select-card:hover {
+  border-color: rgba(203, 161, 83, 0.5);
+  background: rgba(203, 161, 83, 0.05);
+  transform: translateY(-2px);
+}
+.prod-select-card.active {
+  border-color: var(--clr-gold);
+  background: rgba(203, 161, 83, 0.12);
+  box-shadow: 0 0 0 2px rgba(203, 161, 83, 0.2);
+}
+.prod-select-thumb {
+  width: 54px;
+  height: 54px;
+  border-radius: 8px;
+  object-fit: cover;
+  background: #222;
+  flex-shrink: 0;
+}
+.prod-select-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+.prod-select-tag {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--clr-gold-lt);
+  font-weight: 600;
+}
+.prod-select-name {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--clr-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.prod-select-price {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--clr-gold);
+}
 .product-edit-layout {
   display: grid;
   grid-template-columns: 260px 1fr;
@@ -234,7 +285,6 @@ h1, h2, a { font-family: 'Noto Serif', serif; }
   align-items: start;
 }
 
-/* ── Preview Card ── */
 .product-preview-card {
   background: var(--clr-bg-alt);
   border: 1px solid var(--clr-border);
@@ -292,6 +342,16 @@ h1, h2, a { font-family: 'Noto Serif', serif; }
   font-weight: 700;
   color: var(--clr-gold);
 }
+.preview-desc {
+  font-size: 0.78rem;
+  color: var(--clr-text-muted);
+  line-height: 1.5;
+  margin-top: 0.55rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
 .preview-badge {
   display: inline-flex;
   align-items: center;
@@ -313,7 +373,6 @@ h1, h2, a { font-family: 'Noto Serif', serif; }
   background: #28a745;
 }
 
-/* ── Edit Form Card ── */
 .product-form-card {
   background: var(--clr-bg-alt);
   border: 1px solid var(--clr-border);
@@ -337,7 +396,6 @@ h1, h2, a { font-family: 'Noto Serif', serif; }
   flex-shrink: 0;
 }
 
-/* ── Form Fields ── */
 .prod-form-group {
   padding: 1.5rem;
   border-bottom: 1px solid var(--clr-border);
@@ -376,13 +434,17 @@ h1, h2, a { font-family: 'Noto Serif', serif; }
   border-color: var(--clr-gold);
   box-shadow: 0 0 0 3px rgba(203, 161, 83, 0.12);
 }
+.prod-form-textarea {
+  resize: vertical;
+  min-height: 96px;
+  line-height: 1.55;
+}
 .prod-form-hint {
   font-size: 0.78rem;
   color: var(--clr-text-muted);
   line-height: 1.5;
 }
 
-/* ── Actions ── */
 .prod-form-actions {
   padding: 1.5rem;
   display: flex;
@@ -419,7 +481,6 @@ h1, h2, a { font-family: 'Noto Serif', serif; }
   transform: none;
 }
 
-/* ── Save Status ── */
 .prod-save-status {
   font-size: 0.85rem;
   font-weight: 500;
@@ -429,8 +490,15 @@ h1, h2, a { font-family: 'Noto Serif', serif; }
 .prod-save-status.success { color: #28a745; }
 .prod-save-status.error   { color: #dc3545; }
 
-/* ── Responsive ── */
+@media (max-width: 900px) {
+  .product-selector-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
 @media (max-width: 768px) {
+  .product-selector-grid {
+    grid-template-columns: 1fr;
+  }
   .product-edit-layout {
     grid-template-columns: 1fr;
   }
